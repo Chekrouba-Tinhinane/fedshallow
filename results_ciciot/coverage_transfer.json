@@ -1,0 +1,386 @@
+[
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 2,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 2,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 2,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 4,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 4,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 4,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 0,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 0,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 0,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 1,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 1,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 1,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 2,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 2,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 2,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 4,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 4,
+    "seed": 1,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "Recon-OSScan",
+    "k": 4,
+    "seed": 2,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "auc_roc_overall": null
+  }
+]

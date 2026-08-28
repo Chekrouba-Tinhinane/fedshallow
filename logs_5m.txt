@@ -1,0 +1,602 @@
+nohup: ignoring input
+
+════ 0   invariant tests ════
+Thu Aug 27 06:24:01 PM UTC 2026
+.................................................................                                                                                [100%]
+65 passed in 17.39s
+
+════ 1   preflight ════
+Thu Aug 27 06:24:20 PM UTC 2026
+==================================================================
+PREFLIGHT
+==================================================================
+data           169 CSV files, 13.75 GB on disk
+estimate       ~46,674,344 rows x ~46 numeric features
+               subsampling to 5,000,000 rows
+               feature matrix ~0.9 GB as float32
+available RAM  217.0 GB
+free disk      20.6 GB
+------------------------------------------------------------------
+parse needs    ~1.2 GB RAM peak
+cache needs    ~1.0 GB disk
+cache dir      /home/jovyan/data/.fedshallow_cache/ciciot2023_5m
+------------------------------------------------------------------
+compute        cuda:0 NVIDIA A100 80GB PCIe MIG 1g.20gb  19.5 GB  cc8.0
+measured       2.34 ms per optimizer step (1.75M samples/s) at batch 4096
+projected      0.05 h per training run (~0.32B sample-passes)
+               steps 3-6  (headline)   ~  1.1 h   [22 runs]
+               steps 3-12 (everything) ~  3.9 h   [78 runs]
+               excludes the one-off cache build and evaluation passes (~10-20% more)
+==================================================================
+OK to proceed.
+After the cache exists, X is memory-mapped and later runs cost almost no RAM.
+
+════ 2   inspect  (builds the cache) ════
+Thu Aug 27 06:24:25 PM UTC 2026
+  pass 1/2: scanning 169 files for row count and schema...
+    46,686,579 rows | 40 numeric + 0 categorical features | 6 constant columns skipped
+    feature matrix will be 7.5 GB as float32
+  pass 2/2: filling preallocated matrix...
+    parsed 10/169 files, 2,366,956/46,686,579 rows
+    parsed 20/169 files, 4,723,822/46,686,579 rows
+    parsed 30/169 files, 7,332,065/46,686,579 rows
+    parsed 40/169 files, 10,287,724/46,686,579 rows
+    parsed 50/169 files, 12,859,545/46,686,579 rows
+    parsed 60/169 files, 15,637,929/46,686,579 rows
+    parsed 70/169 files, 18,266,470/46,686,579 rows
+    parsed 80/169 files, 21,730,116/46,686,579 rows
+    parsed 90/169 files, 24,071,871/46,686,579 rows
+    parsed 100/169 files, 27,099,440/46,686,579 rows
+    parsed 110/169 files, 29,467,740/46,686,579 rows
+    parsed 120/169 files, 32,085,601/46,686,579 rows
+    parsed 130/169 files, 34,921,131/46,686,579 rows
+    parsed 140/169 files, 37,975,764/46,686,579 rows
+    parsed 150/169 files, 40,982,360/46,686,579 rows
+    parsed 160/169 files, 43,746,132/46,686,579 rows
+  taxonomy ciciot7: 34 families -> 7 categories
+  stratified subsample: 46,686,579 -> 5,000,001 rows (every family keeps >= 500 where it can)
+  writing cache to /home/jovyan/data/.fedshallow_cache/ciciot2023_5m ...
+{
+  "dataset": {
+    "rows": 5000001,
+    "features": 40,
+    "attack_rate": 0.976402604719479,
+    "families": {
+      "BENIGN": 117987,
+      "BruteForce": 1845,
+      "Flood": 4503775,
+      "Mirai": 282377,
+      "Recon": 38396,
+      "Spoofing": 52517,
+      "Web": 3104
+    }
+  },
+  "federation": {
+    "n_clients": 10,
+    "n_training_clients": 8,
+    "n_unseen_clients": 2,
+    "heterogeneity": {
+      "js_mean": 0.693193182272446,
+      "js_max": 0.9798634229273538,
+      "hellinger_mean": 0.7580029394907017,
+      "attack_rate_min": 0.539709078749373,
+      "attack_rate_max": 0.9922045487151994,
+      "size_ratio": 59.04609039736945
+    },
+    "clients": [
+      {
+        "id": 0,
+        "train": 83107,
+        "val": 17809,
+        "test": 17808,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.900622089595341,
+        "families_train": [
+          "Mirai",
+          "Recon"
+        ],
+        "group": null
+      },
+      {
+        "id": 1,
+        "train": 18175,
+        "val": 3895,
+        "test": 3894,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.5455845942228336,
+        "families_train": [
+          "Spoofing",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 2,
+        "train": 1059464,
+        "val": 227028,
+        "test": 227028,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9922045487151994,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 3,
+        "train": 83337,
+        "val": 17858,
+        "test": 17859,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9008963605601353,
+        "families_train": [
+          "Mirai",
+          "Spoofing"
+        ],
+        "group": null
+      },
+      {
+        "id": 4,
+        "train": 1059462,
+        "val": 227028,
+        "test": 227028,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9922045339993317,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 5,
+        "train": 17943,
+        "val": 3845,
+        "test": 3845,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.539709078749373,
+        "families_train": [
+          "Recon",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 6,
+        "train": 18173,
+        "val": 3894,
+        "test": 3895,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.5455345842733725,
+        "families_train": [
+          "Spoofing",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 7,
+        "train": 83105,
+        "val": 17808,
+        "test": 17808,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9006196979724445,
+        "families_train": [
+          "Mirai",
+          "Recon"
+        ],
+        "group": null
+      },
+      {
+        "id": 8,
+        "train": 1059462,
+        "val": 227028,
+        "test": 227027,
+        "held_out": true,
+        "holds_families": [],
+        "attack_rate_train": 0.9922045339993317,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 9,
+        "train": 17772,
+        "val": 3808,
+        "test": 3808,
+        "held_out": true,
+        "holds_families": [],
+        "attack_rate_train": 0.5352802160702228,
+        "families_train": [
+          "BruteForce",
+          "Spoofing"
+        ],
+        "group": null
+      }
+    ]
+  }
+}
+
+########## HEADLINE ##########
+
+════ 3   binary detector ════
+Thu Aug 27 06:35:31 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+
+config d4485d56f8c2fba6  [ciciot2023_5m]
+  compute        cuda:0 NVIDIA A100 80GB PCIe MIG 1g.20gb  19.5 GB  cc8.0
+  clients        8 training / 2 unseen
+  heterogeneity  JS 0.693 (max 0.980)  attack rate 0.540-0.992  size ratio 59.0x
+  model          10,753 params  (42.0 KB/client/round)
+  training       30 rounds, best at 29, 226.9s, fedavg
+  discrimination AUC-ROC 0.9921  AUC-PR 0.9867
+  calibration    ECE 0.0216 -> 0.0222 after T=0.605   Brier 0.02079
+  releases       27 aggregate releases
+
+policy                  cost/sample   F1 (wt)  F1 (unwt)  F1 worst  worst cost
+------------------------------------------------------------------------------
+P0_fixed_0.5                 0.1073    0.9742     0.6461    0.0242      2.6945
+P1b_global_f1                0.0740    0.9835     0.7754    0.2805      2.2855
+P1c_global_youden            0.1036    0.9754     0.6616    0.0478      2.6611
+P1_global                    0.0273    0.9846     0.8685    0.7010      0.4603
+P2_local                     0.0215    0.9879     0.8695    0.7010      0.4603
+P3_shrunk                    0.0215    0.9879     0.8695    0.7010      0.4603
+P4_calibrated_cost           0.1042    0.9750     0.6567    0.0351      2.6791
+
+written to results/ciciot2023_5m-d4485d56f8c2fba6
+
+════ 4   multi-class, 3 granularities ════
+Thu Aug 27 06:39:37 PM UTC 2026
+  7-class/iid            acc=0.9901 macroF1=0.6791 weightedF1=0.9904 (7 classes, 12,295 params)
+  7-class/family_skew    acc=0.9640 macroF1=0.3575 weightedF1=0.9514 (7 classes, 12,295 params)
+  8-class/iid            acc=0.9678 macroF1=0.7124 weightedF1=0.9681 (8 classes, 12,552 params)
+  8-class/family_skew    acc=0.7997 macroF1=0.3095 weightedF1=0.7239 (8 classes, 12,552 params)
+  34-class/iid           acc=0.9203 macroF1=0.6684 weightedF1=0.9191 (34 classes, 19,234 params)
+  34-class/family_skew   acc=0.8258 macroF1=0.2806 weightedF1=0.7747 (34 classes, 19,234 params)
+
+========================================================================================
+HEADLINE -- federated multi-class IoT attack classification, CICIoT2023
+========================================================================================
+task                      classes     accuracy   weighted F1    macro F1    params
+----------------------------------------------------------------------------------------
+7-class/iid                     7   0.9901±0.000        0.9904      0.6791    12,295
+7-class/family_skew             7   0.9640±0.015        0.9514      0.3575    12,295
+8-class/iid                     8   0.9678±0.003        0.9681      0.7124    12,552
+8-class/family_skew             8   0.7997±0.051        0.7239      0.3095    12,552
+34-class/iid                   34   0.9203±0.003        0.9191      0.6684    19,234
+34-class/family_skew           34   0.8258±0.050        0.7747      0.2806    19,234
+========================================================================================
+iid = upper bound; family_skew = realistic federated case.
+macro F1 at 34-class is bounded by arithmetic: 7 of the 34 families
+hold under 100 rows, i.e. ~1-8 training examples per client.
+
+════ 5   open-set recognition ════
+Thu Aug 27 08:23:39 PM UTC 2026
+  seed 0: 5 known classes, 11,781 params, closed-set macro-F1=0.632, best score=energy
+  seed 1: 5 known classes, 11,781 params, closed-set macro-F1=0.410, best score=maxlogit
+  seed 2: 5 known classes, 11,781 params, closed-set macro-F1=0.488, best score=maxlogit
+
+================================================================================
+FEDERATED OPEN-SET   unknown = Recon, Spoofing   3 seeds
+================================================================================
+known classes 5   parameters 11,781
+closed-set (known families only): accuracy 0.9712  macro-F1 0.5100
+--------------------------------------------------------------------------------
+unknown-score    known/unk AUROC    OSCR AUC    CCR@5%FPR  per-client tau sd
+--------------------------------------------------------------------------------
+msp                  0.7571±0.088      0.7438       0.0004             0.2955
+maxlogit             0.9682±0.033      0.9421       0.9198             0.2644
+energy               0.9683±0.033      0.9422       0.9196             0.2582
+centroid             0.3796±0.011      0.3629       0.0012             0.2335
+--------------------------------------------------------------------------------
+DEPLOYED SCORE (eval.unknown_score): maxlogit
+  matched oracle  1/3 seeds
+  regret          +0.0001 AUROC
+--------------------------------------------------------------------------------
+VALIDATION-BASED SELECTOR -- diagnostic only, not the deployed choice
+  picked          maxlogit, energy, msp
+  matched oracle  1/3 seeds
+  regret          +0.0380 AUROC vs the best score in hindsight
+  vs worst choice +0.5507 AUROC better than picking badly
+  surrogates agree 0/3 seeds
+================================================================================
+AUROC 0.5 = the score cannot tell a novel attack from a known one.
+CCR@5%FPR = fraction of KNOWN attacks still named correctly while
+            wrongly accepting at most 5% of the novel ones.
+
+════ 6   inference latency ════
+Thu Aug 27 08:40:27 PM UTC 2026
+====================================================================
+INFERENCE COST -- ShallowNet d=40, h=256
+====================================================================
+parameters            10,753
+fp32 weights          42.0 KB
+threads               32
+cpu                   x86_64
+--------------------------------------------------------------------
+   batch       ms/sample         samples/sec
+       1         0.05024              19,905
+      32         0.00221             452,319
+     128         0.00077           1,290,491
+     512         0.00036           2,789,140
+    1024         0.00295             338,474
+    4096         0.00240             417,198
+   16384         0.00141             710,518
+====================================================================
+Model-side only: feature extraction, telemetry export, batching and
+mitigation orchestration are excluded. Not a line-rate guarantee.
+
+########## SUPPORTING ANALYSIS ##########
+
+════ 7   fair baselines + ceiling ════
+Thu Aug 27 08:40:34 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 0 done
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 1 done
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 2 done
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  centralized ceiling done
+
+====================================================================================
+policy                           cost/sample           F1 (unwt)      worst client
+====================================================================================
+P0_fixed_0.5                 0.0847 ±0.0058       0.5797 ±0.0627      3.0072 ±0.2554
+P1b_global_f1                0.0741 ±0.0006       0.6482 ±0.0788      2.7509 ±0.3376
+P1c_global_youden            0.0826 ±0.0054       0.5890 ±0.0658      2.9875 ±0.2409
+P1_global                    0.0221 ±0.0038       0.8410 ±0.0514      0.6489 ±0.1738
+P2_local                     0.0156 ±0.0031       0.8511 ±0.0455      0.5067 ±0.0273
+P3_shrunk                    0.0168 ±0.0035       0.8422 ±0.0516      0.6489 ±0.1738
+P4_calibrated_cost           0.0831 ±0.0053       0.5838 ±0.0631      2.9965 ±0.2484
+====================================================================================
+federated AUC-ROC   0.9923 ± 0.0001   (3 seeds)
+centralized ceiling 0.9980   AUC-PR 0.9982
+
+global thresholds chosen per seed:
+  seed 0: P0=0.500  P1b=0.005  P1c=0.190  P1=0.000  P2=0.000  P3=0.000  P4=0.167
+  seed 1: P0=0.500  P1b=0.005  P1c=0.175  P1=0.000  P2=0.000  P3=0.000  P4=0.167
+  seed 2: P0=0.500  P1b=0.005  P1c=0.090  P1=0.000  P2=0.003  P3=0.000  P4=0.167
+
+════ 8   local-only floor ════
+Thu Aug 27 08:55:08 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+/home/jovyan/fedshallow/fedshallow/client.py:185: RuntimeWarning: overflow encountered in exp
+  p = 1.0 / (1.0 + np.exp(-logits / max(T, 1e-6)))
+  seed 0: local-only cost=0.1482 AUC(mean client)=0.9140 AUC(worst)=0.5922
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 1: local-only cost=0.1462 AUC(mean client)=0.8433 AUC(worst)=0.5000
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 2: local-only cost=0.1153 AUC(mean client)=0.9105 AUC(worst)=0.5143
+
+LOCAL-ONLY FLOOR (3 seeds, no aggregation ever)
+  auc_roc_pooled                   0.9983 ± 0.0002
+  auc_roc_mean_client              0.8893 ± 0.0325
+  auc_roc_worst_client             0.5355 ± 0.0405
+  cost_per_sample                  0.1366 ± 0.0151
+  f1_unweighted                    0.9112 ± 0.0244
+  f1_worst_client                  0.7399 ± 0.1009
+  worst_client_cost_per_sample     0.3025 ± 0.0105
+
+════ 9   cost-ratio sweep ════
+Thu Aug 27 09:09:55 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 0 done
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 1 done
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 2 done
+
+====================================================================================
+COST PER SAMPLE vs COST RATIO (C_FN / C_FP), mean over seeds
+====================================================================================
+ C_FN/C_FP     P0_fixed   P1b_global    P1_global     P2_local    P3_shrunk    P4_calibr
+------------------------------------------------------------------------------------
+         1      0.0169       0.0151       0.0151       0.0120*      0.0151       0.0169 
+         2      0.0339       0.0299       0.0221       0.0141*      0.0157       0.0336 
+         5      0.0847       0.0741       0.0221       0.0156*      0.0168       0.0831 
+        10      0.1694       0.1479       0.0221       0.0181*      0.0186       0.1649 
+        20      0.3388       0.2954       0.0221       0.0204       0.0204*      0.3270 
+        50      0.8469       0.7379       0.0221       0.0218*      0.0218       0.8021 
+====================================================================================
+* = best at that ratio.  Normalised: each column divided by the best
+    global policy at the same ratio, so the ADVANTAGE is visible.
+
+ C_FN/C_FP   best global    P2_local   advantage   global tau
+--------------------------------------------------------------
+         1        0.0151      0.0120       1.27x        0.005
+         2        0.0221      0.0141       1.57x        0.000
+         5        0.0221      0.0156       1.41x        0.000
+        10        0.0221      0.0181       1.22x        0.000
+        20        0.0221      0.0204       1.08x        0.000
+        50        0.0221      0.0218       1.01x        0.000
+
+########## STRESS TESTS (optional, slowest) ##########
+
+════ 10  threshold-free transfer ════
+Thu Aug 27 09:19:04 PM UTC 2026
+  baseline         k=0 s=0  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=1  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=2  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=3  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=4  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=5  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=6  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=0 s=7  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=0  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=1  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=2  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=3  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=4  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=5  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=6  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+  baseline         k=1 s=7  NON-holder AUC=nan recall=nan  |  holder AUC=nan
+/home/jovyan/fedshallow/experiments/verify_transfer.py:121: RuntimeWarning: Mean of empty slice
+  a0 = np.nanmean([r["non_holders"]["auc"] for r in rs if r["k"] == 0])
+/home/jovyan/fedshallow/experiments/verify_transfer.py:122: RuntimeWarning: Mean of empty slice
+  a1 = np.nanmean([r["non_holders"]["auc"] for r in rs if r["k"] == 1])
+/home/jovyan/fedshallow/experiments/verify_transfer.py:123: RuntimeWarning: Mean of empty slice
+  r0 = np.nanmean([r["non_holders"]["recall"] for r in rs if r["k"] == 0])
+/home/jovyan/fedshallow/experiments/verify_transfer.py:124: RuntimeWarning: Mean of empty slice
+  r1 = np.nanmean([r["non_holders"]["recall"] for r in rs if r["k"] == 1])
+/opt/conda/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+======================================================================================
+THRESHOLD-FREE vs THRESHOLD-BOUND MEASUREMENT   family = DNS_Spoofing
+======================================================================================
+setting                       non-holder AUC         non-holder recall
+                           k=0     k=1  diff         k=0     k=1  diff
+--------------------------------------------------------------------------------------
+baseline                   nan     nan  +nan         nan     nan  +nan
+======================================================================================
+If AUC moves but recall does not, the original null was a measurement
+artifact: the model learned, the deployed threshold just never followed.
+
+════ 11  coverage transfer ════
+Thu Aug 27 10:04:44 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=0  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=0  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=0  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=1  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=1  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=1  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=2  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=2  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=2  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=4  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=4  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  DNS_Spoofing           k=4  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=0  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=0  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=0  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=1  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=1  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=1  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=2  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=2  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=2  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=4  seed=0  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=4  seed=1  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  Recon-OSScan           k=4  seed=2  holder recall=nan (0c) | NON-holder recall=nan (0c, 0 flows)
+/home/jovyan/fedshallow/experiments/coverage_transfer.py:110: RuntimeWarning: Mean of empty slice
+  h = np.nanmean([r["holders"]["recall"] for r in rs])
+/home/jovyan/fedshallow/experiments/coverage_transfer.py:111: RuntimeWarning: Mean of empty slice
+  nh = np.nanmean([r["non_holders"]["recall"] for r in rs])
+
+==============================================================================
+DOES COVERAGE SURVIVE AVERAGING?   (recall on the family, at each client's own cut-off)
+==============================================================================
+family                   holders k   holder recall   NON-holder recall
+------------------------------------------------------------------------------
+DNS_Spoofing                     0     n/a                 nan
+DNS_Spoofing                     1     n/a                 nan
+DNS_Spoofing                     2     n/a                 nan
+DNS_Spoofing                     4     n/a                 nan
+Recon-OSScan                     0     n/a                 nan
+Recon-OSScan                     1     n/a                 nan
+Recon-OSScan                     2     n/a                 nan
+Recon-OSScan                     4     n/a                 nan
+==============================================================================
+
+════ 12  aggregation rules ════
+Thu Aug 27 11:15:07 PM UTC 2026
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=0 seed=0  AUC=0.9922  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=0 seed=1  AUC=0.9924  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=0 seed=2  AUC=0.9923  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=1 seed=0  AUC=0.9922  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=1 seed=1  AUC=0.9924  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedavg    k=1 seed=2  AUC=0.9923  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=0 seed=0  AUC=0.9949  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=0 seed=1  AUC=0.9946  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=0 seed=2  AUC=0.9951  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=1 seed=0  AUC=0.9949  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=1 seed=1  AUC=0.9946  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedprox   k=1 seed=2  AUC=0.9951  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=0 seed=0  AUC=0.9954  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=0 seed=1  AUC=0.9946  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=0 seed=2  AUC=0.9952  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=1 seed=0  AUC=0.9954  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=1 seed=1  AUC=0.9946  holder=nan  non-holder=nan
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  fedadam   k=1 seed=2  AUC=0.9952  holder=nan  non-holder=nan
+/home/jovyan/fedshallow/experiments/aggregator_transfer.py:111: RuntimeWarning: Mean of empty slice
+  h = np.nanmean([r["holder_recall"] for r in rs if r["k"] == 1])
+/home/jovyan/fedshallow/experiments/aggregator_transfer.py:114: RuntimeWarning: Mean of empty slice
+  d = np.nanmean(o) - np.nanmean(z)
+/opt/conda/lib/python3.11/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/jovyan/fedshallow/experiments/aggregator_transfer.py:118: RuntimeWarning: Mean of empty slice
+  f"{np.nanmean(z):>12.3f}±{np.nanstd(z):<4.3f}"
+/home/jovyan/fedshallow/experiments/aggregator_transfer.py:119: RuntimeWarning: Mean of empty slice
+  f"{np.nanmean(o):>12.3f}±{np.nanstd(o):<4.3f}{d:>+10.3f}{flag}")
+
+==================================================================================
+DOES THE AGGREGATION RULE CARRY COVERAGE?   family = DNS_Spoofing, 3 seeds
+==================================================================================
+aggregator     overall AUC   holder(k=1)   non-holder k=0   non-holder k=1  transfer
+----------------------------------------------------------------------------------
+fedavg              0.9923           nan         nan±nan          nan±nan       +nan  (< noise)
+fedprox             0.9949           nan         nan±nan          nan±nan       +nan  (< noise)
+fedadam             0.9951           nan         nan±nan          nan±nan       +nan  (< noise)
+==================================================================================
+transfer = non-holder recall at k=1 minus at k=0, per aggregator.
+Compare aggregators only if their overall AUCs are comparable.
+
+════ DONE ════
+Fri Aug 28 12:34:59 AM UTC 2026
+logs      -> logs/ciciot2023_5m/
+tables    -> results_ciciot/
+artifacts -> results/

@@ -1,0 +1,17 @@
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+/home/jovyan/fedshallow/fedshallow/client.py:185: RuntimeWarning: overflow encountered in exp
+  p = 1.0 / (1.0 + np.exp(-logits / max(T, 1e-6)))
+  seed 0: local-only cost=0.1482 AUC(mean client)=0.9140 AUC(worst)=0.5922
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 1: local-only cost=0.1462 AUC(mean client)=0.8433 AUC(worst)=0.5000
+  cache hit: 5,000,001 rows x 40 features (memory-mapped from /home/jovyan/data/.fedshallow_cache/ciciot2023_5m)
+  seed 2: local-only cost=0.1153 AUC(mean client)=0.9105 AUC(worst)=0.5143
+
+LOCAL-ONLY FLOOR (3 seeds, no aggregation ever)
+  auc_roc_pooled                   0.9983 ± 0.0002
+  auc_roc_mean_client              0.8893 ± 0.0325
+  auc_roc_worst_client             0.5355 ± 0.0405
+  cost_per_sample                  0.1366 ± 0.0151
+  f1_unweighted                    0.9112 ± 0.0244
+  f1_worst_client                  0.7399 ± 0.1009
+  worst_client_cost_per_sample     0.3025 ± 0.0105

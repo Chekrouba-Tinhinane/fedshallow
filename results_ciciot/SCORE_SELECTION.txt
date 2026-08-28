@@ -1,0 +1,73 @@
+UNKNOWN-SCORE SELECTION -- what shipped, and why it is not the automatic one
+
+THE PROBLEM
+  The best unknown-score depends on label granularity, and the ordering inverts:
+      34-class:  centroid 0.886 > maxlogit 0.822 > energy 0.820 > msp 0.655
+       7-class:  maxlogit 0.940 ~ energy 0.940 > msp 0.733 > centroid 0.558
+  Hard-coding either one is wrong for the other. So the score has to be chosen.
+
+THE CONSTRAINT
+  It must be chosen from VALIDATION, which by construction contains no unknowns
+  -- an unknown family is one nobody has observed, so it cannot be in anyone's
+  validation split. Consulting real unknowns to pick a score is a test-set leak,
+  not a selector.
+
+WHAT WAS BUILT AND WHAT HAPPENED
+  Two surrogate-novelty strategies, both validation-only:
+    masked leave-one-class-out : erase one known class from the output, see
+                                 which score flags its rows as unknown
+    synthetic outliers         : off-manifold points by mixup and inflation
+
+  Both were implemented and measured against an oracle allowed to see the real
+  unknowns. Result:
+
+    surrogate ranking (7-class, seed 1)     real-unknown AUROC
+      loco      msp 0.978  centroid 0.932     msp       0.733
+      synthetic centroid 0.968 maxlogit 0.887 centroid  0.558
+                                              maxlogit  0.940   <- actual best
+
+  Each surrogate has a STRONG and OPPOSITE bias. Masked-LOCO ranks MSP first,
+  and MSP is worst on the real task. Synthetic outliers rank centroid first, and
+  centroid falls to chance on the real task at this granularity. Two combination
+  rules were tried -- mean-rank and minimax -- and BOTH still pick wrong on one
+  of two seeds, at a cost of 0.27 AUROC.
+
+WHY, MECHANISTICALLY
+  Surrogate novelty is not real novelty, and the mismatch is directional.
+  Synthetic outliers sit FAR from every class, where centroid distance finds
+  them trivially. A real novel attack often sits CLOSE to a known class --
+  reconnaissance and spoofing traffic resemble benign traffic in flow features
+  -- which is exactly the regime where centroid distance fails. A surrogate that
+  is easier than the real task in a direction flattering one score will mis-rank
+  that score, and no combination of two biased surrogates recovers the truth.
+
+WHAT SHIPS INSTEAD -- a worst-case decision
+                          7-class    34-class    WORST CASE
+      maxlogit / energy     0.940      0.822        0.822
+      msp                   0.733      0.655        0.655
+      centroid              0.558      0.886        0.558
+  Default is eval.unknown_score = maxlogit. Not because it has the best average
+  -- centroid beats it at 34-class -- but because it cannot collapse. Centroid
+  ranges from best available to chance. For a detector that must not fail
+  silently, the score with the best floor beats the score with the best mean.
+
+  The selector remains in the codebase as a DIAGNOSTIC. Set unknown_score:auto
+  to use it; either way every run records what it picked, both surrogate
+  rankings, the centroid-viability geometry, and the realized regret of the
+  deployed choice -- so a disagreement between default and evidence is visible
+  rather than buried.
+
+A HYPOTHESIS THAT WAS TESTED AND REJECTED
+  Centroid failure was expected to show up as poor class geometry -- broad,
+  overlapping classes that a single centre models badly. A viability check was
+  built for it (nearest-centroid distance over within-class spread). It reported
+  separation 1.67-1.95, "centroid modelling is sound", on exactly the runs where
+  centroid scored 0.558. Well-separated known classes do NOT imply that novel
+  points land far from their centres. The check is retained because it is
+  informative geometry, but it was not the explanation and is not used to gate.
+
+TO CLOSE THIS PROPERLY
+  Near-manifold surrogates. Generate pseudo-novelty CLOSE to the data rather
+  than far from it -- small perturbations, mixup between the two most similar
+  classes rather than random pairs. Untested; it is the direct response to the
+  mechanism above and the next thing to try.

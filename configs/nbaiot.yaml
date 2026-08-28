@@ -1,0 +1,55 @@
+# N-BaIoT -- nine REAL commercial IoT devices (Danmini doorbell, Ecobee
+# thermostat, Philips baby monitor, Provision cameras, Samsung webcam, SimpleHome
+# cameras), each infected with Mirai and BASHLITE.
+#
+# This is the one where the federation is REAL: one client per physical device,
+# no synthesized skew anywhere. Expect the directory layout to be one folder per
+# device, which is why client_column is "__source__".
+name: nbaiot
+seed: 42
+out_dir: results
+
+data:
+  adapter: nbaiot
+  path: data/N-BaIoT
+  label_column: label
+  family_column: __source__      # gafgyt_attacks/* and mirai_attacks/* subtypes
+  client_column: __source__      # the file IS the device
+  max_rows: null
+
+partition:
+  scheme: natural                # <- the partition is given, not invented
+  min_client_rows: 500
+  max_natural_clients: null
+  heldout_clients: 2             # two devices never trained on
+  heldout_families: []
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  feature_selection: false
+  class_weights: true
+
+model:
+  hidden: 64
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 60
+  client_fraction: 1.0
+  local_epochs: 2
+  batch_size: 512
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 10
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  shrinkage_kappa: 500.0
+  dp_sigma: 0.0

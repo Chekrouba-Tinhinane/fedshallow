@@ -1,0 +1,87 @@
+# CICIoT2023 -- 5M stratified rows. RUN THIS FIRST.
+#
+# Same pipeline as the full config, ~10x faster. Use it to prove the whole
+# matrix runs on your node before committing a machine overnight, and as the
+# fallback if preflight says there is not enough RAM for 47M rows.
+# The subsample is stratified, so every rare family survives -- a uniform
+# sample would delete exactly the families the coverage experiment needs.
+#
+# Read the two knobs at the top of `data:` before running anything.
+#
+#   cache_dir      Parse once, reuse forever. Without it every one of the ~30
+#                  experiment runs reparses 13 GB. With it, run 2 onward loads
+#                  in seconds and the feature matrix is memory-mapped.
+#   subsample_rows Leave null for the true full run. Set it if `preflight`
+#                  says the node lacks RAM -- the subsample is stratified and
+#                  keeps rare families, which a uniform sample destroys.
+name: ciciot2023_5m
+seed: 42
+out_dir: results
+
+data:
+  adapter: ciciot2023
+  # EDIT THIS to wherever the CSVs live in your Kubeflow volume
+  path: /home/jovyan/data/CICIoT2023/wataiData/csv/CICIoT2023
+  label_column: label
+  family_column: label
+  # merge DoS into DDoS as "Flood": at flow granularity they are the same
+  # techniques and differ only in source count, which no single flow reveals.
+  # Costs 36.7% of DoS rows to DDoS confusion if left split.
+  family_taxonomy: ciciot7
+  client_column: null
+  cache_dir: /home/jovyan/data/.fedshallow_cache/ciciot2023_5m
+  chunked: true
+  chunk_rows: 250000
+  subsample_rows: 5000000       # stratified: rare families survive
+  subsample_min_per_family: 500
+  max_rows: null
+
+partition:
+  scheme: family_skew
+  n_clients: 10
+  # 2 of 6 attack CATEGORIES per client. With the coarse ciciot7 taxonomy,
+  # 4-of-6 leaves almost no heterogeneity (JS 0.00003) and the federated setting
+  # becomes IID in all but name. 2 gives real skew while every category still
+  # reaches several clients.
+  families_per_client: 2
+  heldout_clients: 2
+  heldout_families: []
+  exclusive_families: {}
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  feature_selection: false
+  class_weights: true
+  class_weight_power: 0.5     # raw inverse spans 5391:1 and destabilises training
+  class_weight_cap: 20.0
+
+model:
+  hidden: 256                 # 64 saturates for BINARY; multi-class needs more
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 30
+  client_fraction: 1.0
+  local_epochs: 3
+  batch_size: 4096              # bigger batches: 100x the rows of the sample run
+  lr: 3.0e-3                    # scaled with the batch size
+  aggregator: fedavg
+  # "auto" uses the GPU when one is visible and falls back to CPU otherwise.
+  # Set "cuda" to make a GPU mandatory: a job that silently drops to CPU turns
+  # an overnight run into a three-day one without telling you.
+  device: auto
+  patience: 8
+  eval_every: 2                 # validation on 47M rows is not cheap; halve it
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  temperature_criterion: ece
+  shrinkage_kappa: 50000.0      # clients hold ~700k val rows at full scale
+  dp_sigma: 0.0

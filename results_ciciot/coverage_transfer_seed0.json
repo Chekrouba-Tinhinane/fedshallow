@@ -1,0 +1,144 @@
+[
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": 0.6682464454976303,
+      "recall_unweighted": 0.6677350427350428,
+      "n_clients": 8,
+      "n_flows": 211
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 0,
+    "holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 1,
+      "n_flows": 26
+    },
+    "non_holders": {
+      "recall": 0.7027027027027027,
+      "recall_unweighted": 0.7018722018722018,
+      "n_clients": 7,
+      "n_flows": 185
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 2,
+    "seed": 0,
+    "holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 2,
+      "n_flows": 53
+    },
+    "non_holders": {
+      "recall": 0.6708860759493671,
+      "recall_unweighted": 0.6707027540360873,
+      "n_clients": 6,
+      "n_flows": 158
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 4,
+    "seed": 0,
+    "holders": {
+      "recall": 0.9433962264150944,
+      "recall_unweighted": 0.9430199430199431,
+      "n_clients": 4,
+      "n_flows": 106
+    },
+    "non_holders": {
+      "recall": 0.8095238095238095,
+      "recall_unweighted": 0.810897435897436,
+      "n_clients": 4,
+      "n_flows": 105
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DDoS-ICMP_Fragmentation",
+    "k": 0,
+    "seed": 0,
+    "holders": {
+      "recall": NaN,
+      "n_clients": 0,
+      "n_flows": 0
+    },
+    "non_holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 8,
+      "n_flows": 543
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DDoS-ICMP_Fragmentation",
+    "k": 1,
+    "seed": 0,
+    "holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 1,
+      "n_flows": 68
+    },
+    "non_holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 7,
+      "n_flows": 475
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DDoS-ICMP_Fragmentation",
+    "k": 2,
+    "seed": 0,
+    "holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 2,
+      "n_flows": 136
+    },
+    "non_holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 6,
+      "n_flows": 407
+    },
+    "auc_roc_overall": null
+  },
+  {
+    "family": "DDoS-ICMP_Fragmentation",
+    "k": 4,
+    "seed": 0,
+    "holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 4,
+      "n_flows": 271
+    },
+    "non_holders": {
+      "recall": 1.0,
+      "recall_unweighted": 1.0,
+      "n_clients": 4,
+      "n_flows": 272
+    },
+    "auc_roc_overall": null
+  }
+]

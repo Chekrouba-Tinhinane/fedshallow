@@ -1,0 +1,1312 @@
+{
+  "config": {
+    "name": "ciciot2023",
+    "seed": 42,
+    "out_dir": "results",
+    "strict_determinism": false,
+    "data": {
+      "adapter": "ciciot2023",
+      "path": "/mnt/user-data/uploads/CIC-IoT-2023/wataiData/csv/CICIoT2023",
+      "label_column": "label",
+      "family_column": "label",
+      "day_column": null,
+      "client_column": null,
+      "max_rows": null,
+      "synthetic_rows": 60000,
+      "synthetic_features": 32,
+      "synthetic_families": 7,
+      "synthetic_attack_rate": 0.35,
+      "synthetic_devices": 8
+    },
+    "partition": {
+      "scheme": "family_skew",
+      "max_natural_clients": null,
+      "min_client_rows": 200,
+      "n_clients": 10,
+      "families_per_client": 6,
+      "volume_zipf": 1.3,
+      "dirichlet_alpha": 0.5,
+      "heldout_clients": 2,
+      "heldout_families": [],
+      "train_frac": 0.7,
+      "val_frac": 0.15,
+      "test_frac": 0.15
+    },
+    "preprocess": {
+      "scaling": "federated",
+      "feature_selection": false,
+      "n_features": null,
+      "mrmr_beta": 1.0,
+      "mi_bins": 16,
+      "class_weights": true
+    },
+    "model": {
+      "hidden": 64,
+      "activation": "relu",
+      "l2": 1e-05,
+      "dropout": 0.0
+    },
+    "train": {
+      "rounds": 30,
+      "client_fraction": 1.0,
+      "local_epochs": 2,
+      "batch_size": 512,
+      "lr": 0.001,
+      "aggregator": "fedavg",
+      "fedprox_mu": 0.01,
+      "server_lr": 0.01,
+      "patience": 10,
+      "eval_every": 1,
+      "balanced_batches": false
+    },
+    "eval": {
+      "threshold_grid": 201,
+      "calibration_bins": 15,
+      "temperature_min": 0.25,
+      "temperature_max": 5.0,
+      "temperature_steps": 96,
+      "cost_fp": 1.0,
+      "cost_fn": 5.0,
+      "max_fpr": null,
+      "temperature_criterion": "ece",
+      "shrinkage_kappa": 5000.0,
+      "dp_sigma": 0.0,
+      "dp_clip_count": 1.0
+    }
+  },
+  "config_hash": "6e855a954184cca4",
+  "environment": {
+    "torch": "2.13.0+cu130",
+    "numpy": "2.4.4",
+    "torch_threads": 2,
+    "deterministic_algorithms": false,
+    "cuda": false
+  },
+  "federation": {
+    "n_clients": 10,
+    "n_training_clients": 8,
+    "n_unseen_clients": 2,
+    "heterogeneity": {
+      "js_mean": 0.8954426079787898,
+      "js_max": 0.9853886324595091,
+      "hellinger_mean": 0.938119460055133,
+      "attack_rate_min": 0.946984572230014,
+      "attack_rate_max": 0.9871797045905476,
+      "size_ratio": 4.135273492286115
+    },
+    "clients": [
+      {
+        "id": 0,
+        "train": 32600,
+        "val": 6986,
+        "test": 6986,
+        "held_out": false,
+        "attack_rate_train": 0.9768098159509202,
+        "families_train": [
+          "DDoS-ICMP_Flood",
+          "DDoS-SlowLoris",
+          "DictionaryBruteForce",
+          "DoS-SYN_Flood",
+          "Recon-PortScan",
+          "XSS"
+        ],
+        "group": null
+      },
+      {
+        "id": 1,
+        "train": 34912,
+        "val": 7481,
+        "test": 7481,
+        "held_out": false,
+        "attack_rate_train": 0.9783455545371219,
+        "families_train": [
+          "DDoS-PSHACK_Flood",
+          "DoS-UDP_Flood",
+          "Mirai-greeth_flood",
+          "Mirai-greip_flood",
+          "Recon-PingSweep",
+          "SqlInjection"
+        ],
+        "group": null
+      },
+      {
+        "id": 2,
+        "train": 45035,
+        "val": 9650,
+        "test": 9651,
+        "held_out": false,
+        "attack_rate_train": 0.9832130565116021,
+        "families_train": [
+          "DDoS-ACK_Fragmentation",
+          "DDoS-ICMP_Fragmentation",
+          "DDoS-SYN_Flood",
+          "DoS-TCP_Flood",
+          "Mirai-udpplain",
+          "Recon-HostDiscovery"
+        ],
+        "group": null
+      },
+      {
+        "id": 3,
+        "train": 19552,
+        "val": 4190,
+        "test": 4189,
+        "held_out": false,
+        "attack_rate_train": 0.9613338788870703,
+        "families_train": [
+          "Backdoor_Malware",
+          "DDoS-TCP_Flood",
+          "DNS_Spoofing",
+          "DoS-HTTP_Flood",
+          "MITM-ArpSpoofing",
+          "Recon-OSScan"
+        ],
+        "group": null
+      },
+      {
+        "id": 4,
+        "train": 14260,
+        "val": 3056,
+        "test": 3055,
+        "held_out": false,
+        "attack_rate_train": 0.946984572230014,
+        "families_train": [
+          "CommandInjection",
+          "DDoS-HTTP_Flood",
+          "DDoS-SynonymousIP_Flood",
+          "DDoS-UDP_Fragmentation",
+          "Uploading_Attack",
+          "VulnerabilityScan"
+        ],
+        "group": null
+      },
+      {
+        "id": 5,
+        "train": 58969,
+        "val": 12636,
+        "test": 12636,
+        "held_out": false,
+        "attack_rate_train": 0.9871797045905476,
+        "families_train": [
+          "BrowserHijacking",
+          "DDoS-RSTFINFlood",
+          "DDoS-SlowLoris",
+          "DDoS-UDP_Flood",
+          "DoS-SYN_Flood",
+          "Recon-PortScan"
+        ],
+        "group": null
+      },
+      {
+        "id": 6,
+        "train": 47704,
+        "val": 10222,
+        "test": 10223,
+        "held_out": false,
+        "attack_rate_train": 0.9841522723461344,
+        "families_train": [
+          "DDoS-PSHACK_Flood",
+          "DDoS-RSTFINFlood",
+          "DDoS-TCP_Flood",
+          "DoS-HTTP_Flood",
+          "Mirai-udpplain",
+          "Recon-PingSweep"
+        ],
+        "group": null
+      },
+      {
+        "id": 7,
+        "train": 30786,
+        "val": 6597,
+        "test": 6597,
+        "held_out": false,
+        "attack_rate_train": 0.975443383356071,
+        "families_train": [
+          "BrowserHijacking",
+          "DDoS-ICMP_Flood",
+          "DDoS-ICMP_Fragmentation",
+          "Mirai-greeth_flood",
+          "Recon-HostDiscovery",
+          "SqlInjection"
+        ],
+        "group": null
+      },
+      {
+        "id": 8,
+        "train": 34579,
+        "val": 7410,
+        "test": 7410,
+        "held_out": true,
+        "attack_rate_train": 0.9781370195783569,
+        "families_train": [
+          "DDoS-SynonymousIP_Flood",
+          "DDoS-UDP_Fragmentation",
+          "DoS-TCP_Flood",
+          "DoS-UDP_Flood",
+          "Uploading_Attack",
+          "VulnerabilityScan"
+        ],
+        "group": null
+      },
+      {
+        "id": 9,
+        "train": 1847,
+        "val": 396,
+        "test": 396,
+        "held_out": true,
+        "attack_rate_train": 0.5906876015159719,
+        "families_train": [
+          "Backdoor_Malware",
+          "CommandInjection",
+          "DDoS-HTTP_Flood",
+          "DNS_Spoofing",
+          "Recon-OSScan",
+          "XSS"
+        ],
+        "group": null
+      }
+    ]
+  },
+  "preprocessing": {
+    "scaling": "federated",
+    "w_pos": 0.5108867048277351,
+    "w_neg": 23.463789682539684,
+    "global_prevalence": 0.9786905693085005,
+    "n_train_total": 283818,
+    "n_features_used": 40
+  },
+  "training": {
+    "rounds_run": 22,
+    "best_round": 11,
+    "best_val_loss": 0.04297911345949154,
+    "wall_seconds": 122.36008620262146,
+    "aggregator": "fedavg",
+    "n_parameters": 2689,
+    "bytes_per_client_per_round": 10756
+  },
+  "calibration_fit": {
+    "global_temperature": 0.25,
+    "criterion": "ece",
+    "temperature_by_criterion": {
+      "nll": 2.067800004473729,
+      "ece": 0.25,
+      "brier": 2.578540161353076
+    },
+    "criteria_agree": false,
+    "ece_at_unit": 0.014681275792832162,
+    "ece_at_best": 0.014625453574172668,
+    "brier_at_unit": 0.0139735297901151,
+    "brier_at_best": 0.012110083846574696,
+    "nll_at_unit": 0.0806107171566269,
+    "nll_at_best": 0.04979599811071761,
+    "improved": true,
+    "per_client": {
+      "0": {
+        "local": 1.7661731126720959,
+        "global": 0.25,
+        "shrunk": 1.133696426257906,
+        "n_val": 6986
+      },
+      "1": {
+        "local": 0.8551593717003105,
+        "global": 0.25,
+        "shrunk": 0.612727126006732,
+        "n_val": 7481
+      },
+      "2": {
+        "local": 1.5085440841362905,
+        "global": 0.25,
+        "shrunk": 1.0790068540556452,
+        "n_val": 9650
+      },
+      "3": {
+        "local": 4.54867435807066,
+        "global": 0.25,
+        "shrunk": 2.209896143668778,
+        "n_val": 4190
+      },
+      "4": {
+        "local": 1.6582238751161626,
+        "global": 0.25,
+        "shrunk": 0.7842021055554858,
+        "n_val": 3056
+      },
+      "5": {
+        "local": 1.6582238751161626,
+        "global": 0.25,
+        "shrunk": 1.2589769157387067,
+        "n_val": 12636
+      },
+      "6": {
+        "local": 1.0332784575610274,
+        "global": 0.25,
+        "shrunk": 0.7759934563913298,
+        "n_val": 10222
+      },
+      "7": {
+        "local": 1.6067492699050807,
+        "global": 0.25,
+        "shrunk": 1.0217922681351916,
+        "n_val": 6597
+      },
+      "8": {
+        "local": 0.25,
+        "global": 0.25,
+        "shrunk": 0.25,
+        "n_val": 0
+      },
+      "9": {
+        "local": 0.25,
+        "global": 0.25,
+        "shrunk": 0.25,
+        "n_val": 0
+      }
+    }
+  },
+  "operating_points": {
+    "P1_global": {
+      "policy": "P1_global",
+      "global_threshold": 0.0,
+      "per_client": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0
+      },
+      "pooled_cost": 1296.0,
+      "pooled_fpr": 0.9999999999999993
+    },
+    "P2_local": {
+      "policy": "P2_local",
+      "global_threshold": 0.005,
+      "per_client": {
+        "0": 0.005,
+        "1": 0.025,
+        "2": 0.005,
+        "3": 0.0,
+        "4": 0.04,
+        "5": 0.005,
+        "6": 0.075,
+        "7": 0.005
+      },
+      "detail": {
+        "0": {
+          "degenerate": false,
+          "n": 6986,
+          "cost": 151.0
+        },
+        "1": {
+          "degenerate": false,
+          "n": 7481,
+          "cost": 3.0
+        },
+        "2": {
+          "degenerate": false,
+          "n": 9650,
+          "cost": 85.0
+        },
+        "3": {
+          "degenerate": false,
+          "n": 4190,
+          "cost": 162.0
+        },
+        "4": {
+          "degenerate": false,
+          "n": 3056,
+          "cost": 24.0
+        },
+        "5": {
+          "degenerate": false,
+          "n": 12636,
+          "cost": 115.0
+        },
+        "6": {
+          "degenerate": false,
+          "n": 10222,
+          "cost": 10.0
+        },
+        "7": {
+          "degenerate": false,
+          "n": 6597,
+          "cost": 92.0
+        }
+      },
+      "threshold_std": 0.02436698586202241
+    },
+    "P3_shrunk": {
+      "policy": "P3_shrunk",
+      "global_threshold": 0.0,
+      "per_client": {
+        "0": 0.0029142332721508422,
+        "1": 0.014984776860828459,
+        "2": 0.003293515358361775,
+        "3": 0.0,
+        "4": 0.015173783515392255,
+        "5": 0.0035824449988659563,
+        "6": 0.050364603862830114,
+        "7": 0.0028442700698456495
+      },
+      "kappa": 5000.0,
+      "lambda": {
+        "0": 0.5828466544301685,
+        "1": 0.5993910744331383,
+        "2": 0.658703071672355,
+        "3": 0.455930359085963,
+        "4": 0.37934458788480635,
+        "5": 0.7164889997731912,
+        "6": 0.6715280515044015,
+        "7": 0.5688540139691299
+      }
+    },
+    "P4_calibrated_cost": {
+      "policy": "P4_calibrated_cost",
+      "global_threshold": 0.16666666666666666,
+      "per_client": {
+        "0": 0.16666666666666666,
+        "1": 0.16666666666666666,
+        "2": 0.16666666666666666,
+        "3": 0.16666666666666666,
+        "4": 0.16666666666666666,
+        "5": 0.16666666666666666,
+        "6": 0.16666666666666666,
+        "7": 0.16666666666666666
+      },
+      "closed_form": true,
+      "assumes_calibrated": true,
+      "realized": {
+        "0": {
+          "cost": 315.0,
+          "fpr": 0.0,
+          "recall": 0.9907678780773739
+        },
+        "1": {
+          "cost": 11.0,
+          "fpr": 0.006172839506172802,
+          "recall": 0.9997267386254952
+        },
+        "2": {
+          "cost": 230.0,
+          "fpr": 0.0,
+          "recall": 0.9951517706576727
+        },
+        "3": {
+          "cost": 2646.0,
+          "fpr": 0.006172839506172802,
+          "recall": 0.8686693147964248
+        },
+        "4": {
+          "cost": 35.0,
+          "fpr": 0.0,
+          "recall": 0.9975812024879057
+        },
+        "5": {
+          "cost": 271.0,
+          "fpr": 0.006172839506172802,
+          "recall": 0.9956709956709955
+        },
+        "6": {
+          "cost": 10.0,
+          "fpr": 0.0,
+          "recall": 0.9998011928429421
+        },
+        "7": {
+          "cost": 326.0,
+          "fpr": 0.006172839506172802,
+          "recall": 0.9898989898989897
+        }
+      }
+    }
+  },
+  "test": {
+    "policies": {
+      "P1_global": {
+        "policy": "P1_global",
+        "total_cost": 1296.0,
+        "cost_per_sample": 0.021309480745831826,
+        "f1_weighted": 0.9892054649869466,
+        "f1_unweighted": 0.9868795827256274,
+        "f1_std_across_clients": 0.006542372833828862,
+        "f1_worst_client": 0.972763954269843,
+        "worst_client_cost_per_sample": 0.053027823240589196,
+        "per_client": {
+          "0": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.023189235614085313,
+            "f1": 0.9882693700212232,
+            "recall": 0.9999999999999999,
+            "precision": 0.9768107643859145,
+            "fpr": 0.9999999999999939,
+            "n": 6986
+          },
+          "1": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.021654858976072718,
+            "f1": 0.989054054053554,
+            "recall": 0.9999999999999999,
+            "precision": 0.9783451410239271,
+            "fpr": 0.9999999999999939,
+            "n": 7481
+          },
+          "2": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.0167858253030774,
+            "f1": 0.9915360501562397,
+            "recall": 0.9999999999999998,
+            "precision": 0.9832141746969224,
+            "fpr": 0.9999999999999939,
+            "n": 9651
+          },
+          "3": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.03867271425161136,
+            "f1": 0.980282375851496,
+            "recall": 0.9999999999999998,
+            "precision": 0.9613272857483884,
+            "fpr": 0.9999999999999939,
+            "n": 4189
+          },
+          "4": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.053027823240589196,
+            "f1": 0.972763954269843,
+            "recall": 0.9999999999999997,
+            "precision": 0.9469721767594105,
+            "fpr": 0.9999999999999939,
+            "n": 3055
+          },
+          "5": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.01282051282051282,
+            "f1": 0.9935483870962741,
+            "recall": 0.9999999999999999,
+            "precision": 0.987179487179487,
+            "fpr": 0.9999999999999939,
+            "n": 12636
+          },
+          "6": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.01584662036584173,
+            "f1": 0.9920134095834082,
+            "recall": 0.9999999999999998,
+            "precision": 0.984153379634158,
+            "fpr": 0.9999999999999939,
+            "n": 10223
+          },
+          "7": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.02455661664392906,
+            "f1": 0.9875690607729806,
+            "recall": 0.9999999999999999,
+            "precision": 0.9754433833560708,
+            "fpr": 0.9999999999999939,
+            "n": 6597
+          }
+        }
+      },
+      "P2_local": {
+        "policy": "P2_local",
+        "total_cost": 547.0,
+        "cost_per_sample": 0.008994047814791673,
+        "f1_weighted": 0.9973899098132242,
+        "f1_unweighted": 0.9962402497148315,
+        "f1_std_across_clients": 0.0061170901326820576,
+        "f1_worst_client": 0.980282375851496,
+        "worst_client_cost_per_sample": 0.03867271425161136,
+        "per_client": {
+          "0": {
+            "threshold": 0.005,
+            "cost": 145.0,
+            "cost_per_sample": 0.02075579730890352,
+            "f1": 0.9964099934056102,
+            "recall": 0.9964830011723328,
+            "precision": 0.9963369963369962,
+            "fpr": 0.15432098765432004,
+            "n": 6986
+          },
+          "1": {
+            "threshold": 0.025,
+            "cost": 39.0,
+            "cost_per_sample": 0.005213206790536024,
+            "f1": 0.9992483771774978,
+            "recall": 0.9990435851892334,
+            "precision": 0.9994532531437943,
+            "fpr": 0.024691358024691207,
+            "n": 7481
+          },
+          "2": {
+            "threshold": 0.005,
+            "cost": 72.0,
+            "cost_per_sample": 0.007460366801367734,
+            "f1": 0.9981048641814327,
+            "recall": 0.9990515333544102,
+            "precision": 0.9971599873777215,
+            "fpr": 0.16666666666666563,
+            "n": 9651
+          },
+          "3": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.03867271425161136,
+            "f1": 0.980282375851496,
+            "recall": 0.9999999999999998,
+            "precision": 0.9613272857483884,
+            "fpr": 0.9999999999999939,
+            "n": 4189
+          },
+          "4": {
+            "threshold": 0.04,
+            "cost": 23.0,
+            "cost_per_sample": 0.0075286415711947625,
+            "f1": 0.9987899740703726,
+            "recall": 0.9986173522295192,
+            "precision": 0.9989626556016594,
+            "fpr": 0.018518518518518406,
+            "n": 3055
+          },
+          "5": {
+            "threshold": 0.005,
+            "cost": 44.0,
+            "cost_per_sample": 0.0034821145932257044,
+            "f1": 0.9993587174343695,
+            "recall": 0.9994388327721659,
+            "precision": 0.9992786149406859,
+            "fpr": 0.05555555555555521,
+            "n": 12636
+          },
+          "6": {
+            "threshold": 0.075,
+            "cost": 10.0,
+            "cost_per_sample": 0.0009781864423359092,
+            "f1": 0.999900596420971,
+            "recall": 0.9998012126031208,
+            "precision": 0.9999999999999998,
+            "fpr": 0.0,
+            "n": 10223
+          },
+          "7": {
+            "threshold": 0.005,
+            "cost": 52.0,
+            "cost_per_sample": 0.007882370774594513,
+            "f1": 0.9978270991769017,
+            "recall": 0.9990675990675989,
+            "precision": 0.9965896760192217,
+            "fpr": 0.13580246913580163,
+            "n": 6597
+          }
+        }
+      },
+      "P3_shrunk": {
+        "policy": "P3_shrunk",
+        "total_cost": 536.0,
+        "cost_per_sample": 0.00881318030846131,
+        "f1_weighted": 0.9973472255054261,
+        "f1_unweighted": 0.9961609095256028,
+        "f1_std_across_clients": 0.006084458099383841,
+        "f1_worst_client": 0.980282375851496,
+        "worst_client_cost_per_sample": 0.03867271425161136,
+        "per_client": {
+          "0": {
+            "threshold": 0.0029142332721508422,
+            "cost": 145.0,
+            "cost_per_sample": 0.02075579730890352,
+            "f1": 0.9964099934056102,
+            "recall": 0.9964830011723328,
+            "precision": 0.9963369963369962,
+            "fpr": 0.15432098765432004,
+            "n": 6986
+          },
+          "1": {
+            "threshold": 0.014984776860828459,
+            "cost": 28.0,
+            "cost_per_sample": 0.0037428151316668897,
+            "f1": 0.9991804398301241,
+            "recall": 0.9994534772509904,
+            "precision": 0.9989075515499111,
+            "fpr": 0.049382716049382415,
+            "n": 7481
+          },
+          "2": {
+            "threshold": 0.003293515358361775,
+            "cost": 72.0,
+            "cost_per_sample": 0.007460366801367734,
+            "f1": 0.9981048641814327,
+            "recall": 0.9990515333544102,
+            "precision": 0.9971599873777215,
+            "fpr": 0.16666666666666563,
+            "n": 9651
+          },
+          "3": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.03867271425161136,
+            "f1": 0.980282375851496,
+            "recall": 0.9999999999999998,
+            "precision": 0.9613272857483884,
+            "fpr": 0.9999999999999939,
+            "n": 4189
+          },
+          "4": {
+            "threshold": 0.015173783515392255,
+            "cost": 22.0,
+            "cost_per_sample": 0.007201309328968904,
+            "f1": 0.9982728842827465,
+            "recall": 0.9989630141721393,
+            "precision": 0.9975837072833963,
+            "fpr": 0.04320987654320961,
+            "n": 3055
+          },
+          "5": {
+            "threshold": 0.0035824449988659563,
+            "cost": 44.0,
+            "cost_per_sample": 0.0034821145932257044,
+            "f1": 0.9993587174343695,
+            "recall": 0.9994388327721659,
+            "precision": 0.9992786149406859,
+            "fpr": 0.05555555555555521,
+            "n": 12636
+          },
+          "6": {
+            "threshold": 0.050364603862830114,
+            "cost": 11.0,
+            "cost_per_sample": 0.0010760050865695002,
+            "f1": 0.9998509020421419,
+            "recall": 0.9998012126031208,
+            "precision": 0.999900596421471,
+            "fpr": 0.006172839506172802,
+            "n": 10223
+          },
+          "7": {
+            "threshold": 0.0028442700698456495,
+            "cost": 52.0,
+            "cost_per_sample": 0.007882370774594513,
+            "f1": 0.9978270991769017,
+            "recall": 0.9990675990675989,
+            "precision": 0.9965896760192217,
+            "fpr": 0.13580246913580163,
+            "n": 6597
+          }
+        }
+      },
+      "P4_calibrated_cost": {
+        "policy": "P4_calibrated_cost",
+        "total_cost": 3646.0,
+        "cost_per_sample": 0.0599493570982275,
+        "f1_weighted": 0.9934436283246432,
+        "f1_unweighted": 0.9895945004569799,
+        "f1_std_across_clients": 0.022343928565422434,
+        "f1_worst_client": 0.9306089956211022,
+        "worst_client_cost_per_sample": 0.6213893530675579,
+        "per_client": {
+          "0": {
+            "threshold": 0.16666666666666666,
+            "cost": 310.0,
+            "cost_per_sample": 0.04437446321213856,
+            "f1": 0.9954364787276022,
+            "recall": 0.9909144196951933,
+            "precision": 0.9999999999999999,
+            "fpr": 0.0,
+            "n": 6986
+          },
+          "1": {
+            "threshold": 0.16666666666666666,
+            "cost": 46.0,
+            "cost_per_sample": 0.006148910573452747,
+            "f1": 0.9993164730001833,
+            "recall": 0.9987703238147286,
+            "precision": 0.999863219805772,
+            "fpr": 0.006172839506172802,
+            "n": 7481
+          },
+          "2": {
+            "threshold": 0.16666666666666666,
+            "cost": 256.0,
+            "cost_per_sample": 0.026525748627085278,
+            "f1": 0.997252747252247,
+            "recall": 0.9946253556749919,
+            "precision": 0.9998940565737894,
+            "fpr": 0.006172839506172802,
+            "n": 9651
+          },
+          "3": {
+            "threshold": 0.16666666666666666,
+            "cost": 2603.0,
+            "cost_per_sample": 0.6213893530675579,
+            "f1": 0.9306089956211022,
+            "recall": 0.8708716165880306,
+            "precision": 0.9991452991452989,
+            "fpr": 0.018518518518518406,
+            "n": 4189
+          },
+          "4": {
+            "threshold": 0.16666666666666666,
+            "cost": 20.0,
+            "cost_per_sample": 0.006546644844517185,
+            "f1": 0.999308197854913,
+            "recall": 0.9986173522295192,
+            "precision": 0.9999999999999997,
+            "fpr": 0.0,
+            "n": 3055
+          },
+          "5": {
+            "threshold": 0.16666666666666666,
+            "cost": 165.0,
+            "cost_per_sample": 0.013057929724596391,
+            "f1": 0.9986754966882415,
+            "recall": 0.9973544973544972,
+            "precision": 0.9999999999999999,
+            "fpr": 0.0,
+            "n": 12636
+          },
+          "6": {
+            "threshold": 0.16666666666666666,
+            "cost": 10.0,
+            "cost_per_sample": 0.0009781864423359092,
+            "f1": 0.999900596420971,
+            "recall": 0.9998012126031208,
+            "precision": 0.9999999999999998,
+            "fpr": 0.0,
+            "n": 10223
+          },
+          "7": {
+            "threshold": 0.16666666666666666,
+            "cost": 236.0,
+            "cost_per_sample": 0.03577383659239048,
+            "f1": 0.9962570180905791,
+            "recall": 0.9926961926961926,
+            "precision": 0.9998434809829393,
+            "fpr": 0.006172839506172802,
+            "n": 6597
+          }
+        }
+      }
+    },
+    "discrimination": {
+      "auc_roc": 0.9956913495725825,
+      "auc_pr": 0.9998318818169197,
+      "auc_roc_prior_corrected": 0.9983338326818469,
+      "n_test": 60818,
+      "prevalence": 0.9786905192541682
+    },
+    "calibration": {
+      "uncalibrated": {
+        "ece": 0.01407626391502124,
+        "mce": 0.8746402821746682,
+        "brier": 0.013340020927011717,
+        "reliability": {
+          "confidence": [
+            0.004931333364387629,
+            0.08964543211104613,
+            0.1610447463005055,
+            0.23671443440107506,
+            0.29591123539735836,
+            0.36521959813008387,
+            0.42567008942427464,
+            0.4978236905674756,
+            0.5403595258115106,
+            0.6362474210848658,
+            0.6885409554144297,
+            0.7620650541620582,
+            0.8442607502054844,
+            0.901215400451395,
+            0.9997523799844299
+          ],
+          "accuracy": [
+            0.3659616330545991,
+            0.9642857142857143,
+            1.0,
+            0.7777777777777778,
+            1.0,
+            0.75,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight": [
+            0.03342760366996613,
+            0.0009207800322273012,
+            0.00037817751323621296,
+            0.00029596501035877534,
+            0.00011509750402841265,
+            6.577000230195008e-05,
+            6.577000230195008e-05,
+            6.577000230195008e-05,
+            3.288500115097504e-05,
+            0.00013154000460390016,
+            0.00014798250517938767,
+            0.0002466375086323128,
+            0.0004932750172646257,
+            0.0006577000230195008,
+            0.9629550462034266
+          ],
+          "count": [
+            2033,
+            56,
+            23,
+            18,
+            7,
+            4,
+            4,
+            4,
+            2,
+            8,
+            9,
+            15,
+            30,
+            40,
+            58565
+          ]
+        },
+        "n": 60818
+      },
+      "temperature_scaled": {
+        "ece": 0.01359566209560033,
+        "mce": 0.8106489372466814,
+        "brier": 0.011920866454216368,
+        "reliability": {
+          "confidence": [
+            0.01095697484032086,
+            0.09944596965976557,
+            0.16337703677929266,
+            0.2314730368836765,
+            0.29876776765009655,
+            0.3630454836736049,
+            0.41655917717258883,
+            0.49912865920616284,
+            0.5667142342025188,
+            0.6308346776250645,
+            0.7042407408864133,
+            0.7724720286659296,
+            0.839401923429307,
+            0.9105582592972932,
+            0.9994008125837996
+          ],
+          "accuracy": [
+            0.2696106914584544,
+            0.8745098039215686,
+            0.974025974025974,
+            0.9230769230769231,
+            0.9655172413793104,
+            0.9333333333333333,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight": [
+            0.028297543490414023,
+            0.004192837646749318,
+            0.001266072544312539,
+            0.0006412575224440133,
+            0.0004768325166891381,
+            0.0002466375086323128,
+            0.00014798250517938767,
+            6.577000230195008e-05,
+            0.00014798250517938767,
+            0.00011509750402841265,
+            0.0001644250057548752,
+            0.0002301950080568253,
+            0.0005261600184156007,
+            0.001233187543161564,
+            0.9622480186786807
+          ],
+          "count": [
+            1721,
+            255,
+            77,
+            39,
+            29,
+            15,
+            9,
+            4,
+            9,
+            7,
+            10,
+            14,
+            32,
+            75,
+            58522
+          ]
+        },
+        "n": 60818
+      }
+    },
+    "unseen_clients": {
+      "P1_global": {
+        "policy": "P1_global",
+        "total_cost": 324.0,
+        "cost_per_sample": 0.0415065334358186,
+        "f1_weighted": 0.9764637737331734,
+        "f1_unweighted": 0.8659025787960769,
+        "f1_std_across_clients": 0.12304543593940331,
+        "f1_worst_client": 0.7428571428566736,
+        "worst_client_cost_per_sample": 0.4090909090909091,
+        "per_client": {
+          "8": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.02186234817813765,
+            "f1": 0.9889480147354802,
+            "recall": 0.9999999999999999,
+            "precision": 0.9781376518218622,
+            "fpr": 0.9999999999999939,
+            "n": 7410
+          },
+          "9": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.4090909090909091,
+            "f1": 0.7428571428566736,
+            "recall": 0.9999999999999958,
+            "precision": 0.5909090909090894,
+            "fpr": 0.9999999999999939,
+            "n": 396
+          }
+        }
+      },
+      "P2_local": {
+        "policy": "P2_local",
+        "total_cost": 492.0,
+        "cost_per_sample": 0.06302843966179862,
+        "f1_weighted": 0.9836231045469453,
+        "f1_unweighted": 0.8501808268455674,
+        "f1_std_across_clients": 0.14851018245465586,
+        "f1_worst_client": 0.7016706443909115,
+        "worst_client_cost_per_sample": 1.1944444444444444,
+        "per_client": {
+          "8": {
+            "threshold": 0.005,
+            "cost": 19.0,
+            "cost_per_sample": 0.002564102564102564,
+            "f1": 0.9986910093002233,
+            "recall": 0.9999999999999999,
+            "precision": 0.9973854410348147,
+            "fpr": 0.11728395061728324,
+            "n": 7410
+          },
+          "9": {
+            "threshold": 0.005,
+            "cost": 473.0,
+            "cost_per_sample": 1.1944444444444444,
+            "f1": 0.7016706443909115,
+            "recall": 0.6282051282051255,
+            "precision": 0.7945945945945904,
+            "fpr": 0.23456790123456647,
+            "n": 396
+          }
+        }
+      },
+      "P3_shrunk": {
+        "policy": "P3_shrunk",
+        "total_cost": 324.0,
+        "cost_per_sample": 0.0415065334358186,
+        "f1_weighted": 0.9764637737331734,
+        "f1_unweighted": 0.8659025787960769,
+        "f1_std_across_clients": 0.12304543593940331,
+        "f1_worst_client": 0.7428571428566736,
+        "worst_client_cost_per_sample": 0.4090909090909091,
+        "per_client": {
+          "8": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.02186234817813765,
+            "f1": 0.9889480147354802,
+            "recall": 0.9999999999999999,
+            "precision": 0.9781376518218622,
+            "fpr": 0.9999999999999939,
+            "n": 7410
+          },
+          "9": {
+            "threshold": 0.0,
+            "cost": 162.0,
+            "cost_per_sample": 0.4090909090909091,
+            "f1": 0.7428571428566736,
+            "recall": 0.9999999999999958,
+            "precision": 0.5909090909090894,
+            "fpr": 0.9999999999999939,
+            "n": 396
+          }
+        }
+      },
+      "P4_calibrated_cost": {
+        "policy": "P4_calibrated_cost",
+        "total_cost": 942.0,
+        "cost_per_sample": 0.12067640276710223,
+        "f1_weighted": 0.9660435985367832,
+        "f1_unweighted": 0.6671563167930951,
+        "f1_std_across_clients": 0.33263674383963926,
+        "f1_worst_client": 0.33451957295345575,
+        "worst_client_cost_per_sample": 2.361111111111111,
+        "per_client": {
+          "8": {
+            "threshold": 0.16666666666666666,
+            "cost": 7.0,
+            "cost_per_sample": 0.0009446693657219973,
+            "f1": 0.9997930606327343,
+            "recall": 0.9998620309050772,
+            "precision": 0.9997240998758449,
+            "fpr": 0.012345679012345604,
+            "n": 7410
+          },
+          "9": {
+            "threshold": 0.16666666666666666,
+            "cost": 935.0,
+            "cost_per_sample": 2.361111111111111,
+            "f1": 0.33451957295345575,
+            "recall": 0.2008547008547,
+            "precision": 0.9999999999999787,
+            "fpr": 0.0,
+            "n": 396
+          }
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "round": 0,
+      "n_selected": 8,
+      "val_loss": 0.19292960991980845
+    },
+    {
+      "round": 1,
+      "n_selected": 8,
+      "val_loss": 0.08715691625103641
+    },
+    {
+      "round": 2,
+      "n_selected": 8,
+      "val_loss": 0.0624620848239434
+    },
+    {
+      "round": 3,
+      "n_selected": 8,
+      "val_loss": 0.05331789080227741
+    },
+    {
+      "round": 4,
+      "n_selected": 8,
+      "val_loss": 0.04931098381512798
+    },
+    {
+      "round": 5,
+      "n_selected": 8,
+      "val_loss": 0.04711605993727217
+    },
+    {
+      "round": 6,
+      "n_selected": 8,
+      "val_loss": 0.0456089721032508
+    },
+    {
+      "round": 7,
+      "n_selected": 8,
+      "val_loss": 0.04417670609134867
+    },
+    {
+      "round": 8,
+      "n_selected": 8,
+      "val_loss": 0.0451984643359758
+    },
+    {
+      "round": 9,
+      "n_selected": 8,
+      "val_loss": 0.04412430587571033
+    },
+    {
+      "round": 10,
+      "n_selected": 8,
+      "val_loss": 0.04430273012036836
+    },
+    {
+      "round": 11,
+      "n_selected": 8,
+      "val_loss": 0.04297911345949154
+    },
+    {
+      "round": 12,
+      "n_selected": 8,
+      "val_loss": 0.045407181659641506
+    },
+    {
+      "round": 13,
+      "n_selected": 8,
+      "val_loss": 0.043979335781241025
+    },
+    {
+      "round": 14,
+      "n_selected": 8,
+      "val_loss": 0.04342108373270343
+    },
+    {
+      "round": 15,
+      "n_selected": 8,
+      "val_loss": 0.044949255347710035
+    },
+    {
+      "round": 16,
+      "n_selected": 8,
+      "val_loss": 0.04397677147556923
+    },
+    {
+      "round": 17,
+      "n_selected": 8,
+      "val_loss": 0.04429192488448078
+    },
+    {
+      "round": 18,
+      "n_selected": 8,
+      "val_loss": 0.04492267467385102
+    },
+    {
+      "round": 19,
+      "n_selected": 8,
+      "val_loss": 0.0449251030415862
+    },
+    {
+      "round": 20,
+      "n_selected": 8,
+      "val_loss": 0.04456600969514169
+    },
+    {
+      "round": 21,
+      "n_selected": 8,
+      "val_loss": 0.0452669589144418
+    }
+  ],
+  "privacy_releases": {
+    "total_releases": 33,
+    "by_kind": {
+      "moments": 1,
+      "label_counts": 1,
+      "val_loss": 22,
+      "temperature_nll": 1,
+      "temperature_calibration": 1,
+      "confusion_val": 2,
+      "confusion_test": 3,
+      "calibration_test": 2
+    }
+  }
+}

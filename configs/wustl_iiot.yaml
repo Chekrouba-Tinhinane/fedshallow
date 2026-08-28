@@ -1,0 +1,50 @@
+# WUSTL-IIoT-2021 -- industrial testbed with SCADA-style process control.
+# Use for the IIoT/industrial framing specifically.
+name: wustl_iiot
+seed: 42
+out_dir: results
+
+data:
+  adapter: wustl_iiot
+  path: data/WUSTL-IIoT-2021
+  label_column: Target
+  family_column: Traffic         # DoS, Reconnaissance, Command Injection, ...
+  client_column: null
+  max_rows: null
+
+partition:
+  scheme: family_skew
+  n_clients: 8
+  families_per_client: 2
+  heldout_clients: 2
+  heldout_families: []
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  feature_selection: false
+  class_weights: true
+
+model:
+  hidden: 64
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 60
+  client_fraction: 1.0
+  local_epochs: 2
+  batch_size: 512
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 10
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  shrinkage_kappa: 500.0
+  dp_sigma: 0.0

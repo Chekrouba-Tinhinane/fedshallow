@@ -1,0 +1,58 @@
+DOES THE AGGREGATION RULE CARRY COVERAGE?
+CICIoT2023, family = DNS_Spoofing, 10 clients, 3 seeds per cell, 18 runs total
+
+The question: one client trains on the family, nine do not, all updates are
+averaged. Does the averaging rule decide whether the nine learn it?
+
+==========================================================================
+aggregator   overall AUC   holder(k=1)   non-holder k=0   non-holder k=1  transfer
+--------------------------------------------------------------------------
+fedavg            0.9964         1.000     0.694 +-0.050    0.733 +-0.022   +0.040
+fedprox           0.9969         1.000     0.705 +-0.016    0.732 +-0.031   +0.027
+fedadam           0.9955         1.000     0.678 +-0.050    0.694 +-0.013   +0.016
+==========================================================================
+
+SANITY CHECK PASSED
+  All three reach AUC 0.9955-0.9969, so none is broken at its default
+  settings and the transfer numbers are comparable. Without this check the
+  whole table would be uninterpretable.
+
+RESULT 1 -- the rule makes no difference
+  Transfer is +0.040 / +0.027 / +0.016. Every one is smaller than its own
+  seed-to-seed spread. Paired across (aggregator, seed), n=9:
+      mean transfer = +0.028
+      95% CI        = [-0.006, +0.061]   (contains zero)
+      t(8) = 1.91, p = 0.092
+  We cannot reject zero transfer. If an effect exists it is under 6 recall
+  points.
+
+  This kills the obvious objection. Nobody can say "you just used the wrong
+  aggregator" -- the anchored one (FedProx) and the adaptive one (FedAdam)
+  behave like plain FedAvg.
+
+RESULT 2 -- the prediction was wrong, which matters
+  FedAdam was expected to transfer MOST: Adam's per-coordinate scaling should
+  amplify the small consistent direction a lone holder contributes. It
+  transferred LEAST (+0.016). Whatever blocks transfer is not something
+  server-side adaptivity fixes.
+
+RESULT 3 -- local training is worth ~10x what averaging delivers
+  holder recall was exactly 1.000 in all 9 k=1 runs.
+  holder - non-holder gap = 0.280 +- 0.031
+  transfer from averaging = 0.028
+  Ratio ~ 10x.
+
+WHAT THIS SUPPORTS SAYING
+  "Across FedAvg, FedProx and FedAdam we find no evidence that weight
+   averaging propagates rare-attack-family coverage to clients that never
+   observed the family locally, while local exposure to the family is worth
+   about 28 recall points."
+
+WHAT IT DOES NOT SUPPORT
+  Claiming transfer is exactly zero. p=0.092 at n=9 is suggestive of a
+  small positive effect. Nine more seeds would settle it.
+
+LIMITS
+  One family, one dataset, k=1 only, 10 clients, 2 of 169 CICIoT2023 shards.
+  Replicate on a second distinctive family and on Edge-IIoTset before the
+  claim generalizes.

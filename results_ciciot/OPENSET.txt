@@ -1,0 +1,66 @@
+FEDERATED OPEN-SET ATTACK RECOGNITION -- first working result
+CICIoT2023, 457,492 flows, 10 clients, 2 seeds, 80 rounds
+unknown families (removed from EVERY client's train+val, kept in all test):
+  Recon-OSScan, DNS_Spoofing, DoS-HTTP_Flood
+
+31 known classes (30 attack families + benign) | 4,639 parameters
+closed-set on known families: accuracy 0.7165  macro-F1 0.2562
+
+================================================================================
+unknown-score    known/unk AUROC    OSCR AUC    CCR@5%FPR  per-client tau sd
+--------------------------------------------------------------------------------
+msp                  0.6552+-0.110      0.5183       0.0004             0.2032
+maxlogit             0.8221+-0.053      0.6016       0.2154             0.2047
+energy               0.8197+-0.056      0.5993       0.2151             0.2043
+centroid             0.8858+-0.005      0.6516       0.6001             0.2369
+================================================================================
+
+FINDING 1 -- the representation beats the output layer, and by a lot
+  The centroid score reads the HIDDEN LAYER (distance to the nearest known
+  class centre). Every other score reads the output logits. It wins on all
+  three metrics, and decisively at the operating point that matters:
+  CCR@5%FPR 0.600 vs 0.215 for the next best -- nearly 3x.
+
+  This is the same mechanism the earlier correction uncovered. The shared
+  representation carries more about an unseen attack than the output layer
+  expresses. Reading the representation directly recovers it.
+
+FINDING 2 -- the standard baseline is the worst option
+  MSP (1 - max softmax) is what most papers use. It is worst here by a wide
+  margin and is barely above chance at the operating point (CCR@5%FPR 0.0004).
+  Softmax normalizes away the magnitude that carries the novelty signal.
+
+FINDING 3 -- the threshold problem reappears, unchanged
+  Per-client reject thresholds differ with sd ~0.20-0.24 on a [0,1] scale.
+  Deciding "how unlike anything known is unlike enough" is the same
+  operating-point problem as before, now for attacks nobody has ever seen.
+  The P1-P4 policies apply to it without modification.
+
+FINDING 4 -- centroids are stable across seeds, logit scores are not
+  centroid AUROC sd = 0.005; maxlogit 0.053; msp 0.110. A score whose value
+  swings by 0.11 AUROC between seeds cannot support a deployment threshold.
+
+HONEST PROBLEM -- closed-set classification is weak
+  macro-F1 0.256 against accuracy 0.717 means the big volumetric families are
+  recognized and the small ones are not. With 31 classes and a family ranging
+  from 13 rows to 70,000, this is expected but not acceptable yet. It improved
+  0.174 -> 0.256 going from 25 to 80 rounds, so it is under-trained rather than
+  broken. Needs: more rounds, a better class-weighting scheme, and the full
+  dataset where the rare families have ~100x more rows.
+
+  Note this does NOT undermine the open-set numbers: the centroid score's
+  advantage is measured on the same model as every other score.
+
+WHAT IS NEW HERE
+  Open-set recognition in federated IDS is usually done with logit-based
+  scores. Doing it from federated class centroids -- which are means, hence
+  SUMS, hence computable without any client revealing an activation -- keeps
+  the whole privacy story intact and works better. The protocol is unchanged:
+  class counts, centroids, score bounds, confusion matrices and OSCR counts
+  are all additive.
+
+NEXT
+  - more rounds + full dataset to fix closed-set macro-F1
+  - vary WHICH families are unknown (currently one arbitrary triple)
+  - vary HOW MANY are unknown: 1, 3, 6, 10 -> openness curve
+  - combine: centroid distance + energy as a two-component score

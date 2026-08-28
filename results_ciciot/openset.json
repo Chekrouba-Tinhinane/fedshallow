@@ -1,0 +1,608 @@
+[
+  {
+    "seed": 0,
+    "n_known_classes": 5,
+    "unknown": [
+      "Recon",
+      "Spoofing"
+    ],
+    "n_parameters": 11781,
+    "val_macro_f1": 0.6366547147646985,
+    "class_names": [
+      "BENIGN",
+      "BruteForce",
+      "Flood",
+      "Mirai",
+      "Web"
+    ],
+    "selection": {
+      "chosen": "maxlogit",
+      "strategy": "combined",
+      "loco_auroc": {
+        "msp": 0.8541420788120337,
+        "maxlogit": 0.9490293965771827,
+        "energy": 0.9207808366621203,
+        "centroid": 0.5949585668333044
+      },
+      "synthetic_auroc": {
+        "msp": 0.6464518134531267,
+        "maxlogit": 0.6565498457264451,
+        "energy": 0.655806900539859,
+        "centroid": 0.9447149938921068
+      },
+      "combined_rank_score": {
+        "msp": 0.25,
+        "maxlogit": 0.75,
+        "energy": 0.5,
+        "centroid": 0.25
+      },
+      "strategies_agree": false,
+      "centroid_viability": {
+        "mean_separation": 1.107311882771491,
+        "viability": 0.5536559413857455,
+        "per_class_separation": {
+          "0": 0.342,
+          "1": 0.295,
+          "2": 2.233,
+          "3": 2.344,
+          "4": 0.322
+        },
+        "verdict": "centroid modelling is sound"
+      },
+      "regret": {
+        "selected": "maxlogit",
+        "selected_test_auroc": 0.9213205261850823,
+        "oracle": "energy",
+        "oracle_test_auroc": 0.9216677673109702,
+        "worst": "centroid",
+        "worst_test_auroc": 0.38991667451108786,
+        "regret": 0.00034724112588790934,
+        "regret_avoided": 0.5314038516739945,
+        "picked_oracle": false
+      }
+    },
+    "scores": {
+      "msp": {
+        "closed_set": {
+          "accuracy": 0.9943897608702078,
+          "macro_f1": 0.6324406834625463,
+          "per_class_recall": {
+            "BENIGN": 0.9996468677166467,
+            "BruteForce": 0.12142857142857143,
+            "Flood": 0.9999511504078941,
+            "Mirai": 0.9480230798335225,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 280,
+            "Flood": 450362,
+            "Mirai": 42288,
+            "Web": 376
+          },
+          "n": 507465
+        },
+        "known_vs_unknown_auroc": 0.7233419092942369,
+        "oscr_auc": 0.7217633761782739,
+        "ccr_at_fpr_0.05": 0.00018720502891825052,
+        "ccr_at_fpr_0.10": 0.00018720502891825052,
+        "n_known": 507465,
+        "n_unknown": 9750,
+        "reject_threshold": {
+          "global": 1.0,
+          "per_client_std": 0.3903123748998999
+        }
+      },
+      "maxlogit": {
+        "closed_set": {
+          "accuracy": 0.9943897608702078,
+          "macro_f1": 0.6324406834625463,
+          "per_class_recall": {
+            "BENIGN": 0.9996468677166467,
+            "BruteForce": 0.12142857142857143,
+            "Flood": 0.9999511504078941,
+            "Mirai": 0.9480230798335225,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 280,
+            "Flood": 450362,
+            "Mirai": 42288,
+            "Web": 376
+          },
+          "n": 507465
+        },
+        "known_vs_unknown_auroc": 0.9213205261850823,
+        "oscr_auc": 0.9202838429428126,
+        "ccr_at_fpr_0.05": 0.8779423211453007,
+        "ccr_at_fpr_0.10": 0.8841949691111702,
+        "n_known": 507465,
+        "n_unknown": 9750,
+        "reject_threshold": {
+          "global": 0.645,
+          "per_client_std": 0.33633537484927156
+        }
+      },
+      "energy": {
+        "closed_set": {
+          "accuracy": 0.9943897608702078,
+          "macro_f1": 0.6324406834625463,
+          "per_class_recall": {
+            "BENIGN": 0.9996468677166467,
+            "BruteForce": 0.12142857142857143,
+            "Flood": 0.9999511504078941,
+            "Mirai": 0.9480230798335225,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 280,
+            "Flood": 450362,
+            "Mirai": 42288,
+            "Web": 376
+          },
+          "n": 507465
+        },
+        "known_vs_unknown_auroc": 0.9216677673109702,
+        "oscr_auc": 0.9205696538374378,
+        "ccr_at_fpr_0.05": 0.8774378528568473,
+        "ccr_at_fpr_0.10": 0.8827525050988738,
+        "n_known": 507465,
+        "n_unknown": 9750,
+        "reject_threshold": {
+          "global": 0.655,
+          "per_client_std": 0.3181139487274961
+        }
+      },
+      "centroid": {
+        "closed_set": {
+          "accuracy": 0.9943897608702078,
+          "macro_f1": 0.6324406834625463,
+          "per_class_recall": {
+            "BENIGN": 0.9996468677166467,
+            "BruteForce": 0.12142857142857143,
+            "Flood": 0.9999511504078941,
+            "Mirai": 0.9480230798335225,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 280,
+            "Flood": 450362,
+            "Mirai": 42288,
+            "Web": 376
+          },
+          "n": 507465
+        },
+        "known_vs_unknown_auroc": 0.38991667451108786,
+        "oscr_auc": 0.38798730067780346,
+        "ccr_at_fpr_0.05": 4.3352743538963277e-05,
+        "ccr_at_fpr_0.10": 0.008528667001665139,
+        "n_known": 507465,
+        "n_unknown": 9750,
+        "reject_threshold": {
+          "global": 0.335,
+          "per_client_std": 0.221950691314535
+        }
+      }
+    },
+    "deployed_score": "maxlogit",
+    "deployed_regret": {
+      "selected": "maxlogit",
+      "selected_test_auroc": 0.9213205261850823,
+      "oracle": "energy",
+      "oracle_test_auroc": 0.9216677673109702,
+      "worst": "centroid",
+      "worst_test_auroc": 0.38991667451108786,
+      "regret": 0.00034724112588790934,
+      "regret_avoided": 0.5314038516739945,
+      "picked_oracle": false
+    },
+    "selector_disagrees_with_default": false
+  },
+  {
+    "seed": 1,
+    "n_known_classes": 5,
+    "unknown": [
+      "Recon",
+      "Spoofing"
+    ],
+    "n_parameters": 11781,
+    "val_macro_f1": 0.4204160819543052,
+    "class_names": [
+      "BENIGN",
+      "BruteForce",
+      "Flood",
+      "Mirai",
+      "Web"
+    ],
+    "selection": {
+      "chosen": "energy",
+      "strategy": "combined",
+      "loco_auroc": {
+        "msp": 0.8964351360130633,
+        "maxlogit": 0.8668588119599532,
+        "energy": 0.8586049831776762,
+        "centroid": 0.5300962634812802
+      },
+      "synthetic_auroc": {
+        "msp": 0.6240969333288805,
+        "maxlogit": 0.7572923190595855,
+        "energy": 0.7574454964920921,
+        "centroid": 0.9417094130481365
+      },
+      "combined_rank_score": {
+        "msp": 0.25,
+        "maxlogit": 0.5,
+        "energy": 0.5,
+        "centroid": 0.25
+      },
+      "strategies_agree": false,
+      "centroid_viability": {
+        "mean_separation": 0.983583618010903,
+        "viability": 0.4917918090054515,
+        "per_class_separation": {
+          "0": 0.355,
+          "1": 0.268,
+          "2": 1.818,
+          "3": 2.156,
+          "4": 0.321
+        },
+        "verdict": "classes are broader than the gaps between them; a single centroid is the wrong model"
+      },
+      "regret": {
+        "selected": "energy",
+        "selected_test_auroc": 0.9914511831416751,
+        "oracle": "energy",
+        "oracle_test_auroc": 0.9914511831416751,
+        "worst": "centroid",
+        "worst_test_auroc": 0.36515602706490424,
+        "regret": 0.0,
+        "regret_avoided": 0.6262951560767709,
+        "picked_oracle": true
+      }
+    },
+    "scores": {
+      "msp": {
+        "closed_set": {
+          "accuracy": 0.9596208383080216,
+          "macro_f1": 0.4098698833118865,
+          "per_class_recall": {
+            "BENIGN": 0.9997174941733173,
+            "BruteForce": 0.05,
+            "Flood": 0.999964469657828,
+            "Mirai": 0.0,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 200,
+            "Flood": 675479,
+            "Mirai": 28325,
+            "Web": 475
+          },
+          "n": 718638
+        },
+        "known_vs_unknown_auroc": 0.6699621110235638,
+        "oscr_auc": 0.6671369212482181,
+        "ccr_at_fpr_0.05": 3.2004987211920326e-05,
+        "ccr_at_fpr_0.10": 3.2004987211920326e-05,
+        "n_known": 718638,
+        "n_unknown": 10754,
+        "reject_threshold": {
+          "global": 0.505,
+          "per_client_std": 0.25062967576685724
+        }
+      },
+      "maxlogit": {
+        "closed_set": {
+          "accuracy": 0.9596208383080216,
+          "macro_f1": 0.4098698833118865,
+          "per_class_recall": {
+            "BENIGN": 0.9997174941733173,
+            "BruteForce": 0.05,
+            "Flood": 0.999964469657828,
+            "Mirai": 0.0,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 200,
+            "Flood": 675479,
+            "Mirai": 28325,
+            "Web": 475
+          },
+          "n": 718638
+        },
+        "known_vs_unknown_auroc": 0.9914061034969935,
+        "oscr_auc": 0.9537584251671193,
+        "ccr_at_fpr_0.05": 0.9408770479713012,
+        "ccr_at_fpr_0.10": 0.9433901352280286,
+        "n_known": 718638,
+        "n_unknown": 10754,
+        "reject_threshold": {
+          "global": 0.095,
+          "per_client_std": 0.2143804664026086
+        }
+      },
+      "energy": {
+        "closed_set": {
+          "accuracy": 0.9596208383080216,
+          "macro_f1": 0.4098698833118865,
+          "per_class_recall": {
+            "BENIGN": 0.9997174941733173,
+            "BruteForce": 0.05,
+            "Flood": 0.999964469657828,
+            "Mirai": 0.0,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 200,
+            "Flood": 675479,
+            "Mirai": 28325,
+            "Web": 475
+          },
+          "n": 718638
+        },
+        "known_vs_unknown_auroc": 0.9914511831416751,
+        "oscr_auc": 0.9537511729272319,
+        "ccr_at_fpr_0.05": 0.9408798310136676,
+        "ccr_at_fpr_0.10": 0.9433957013127611,
+        "n_known": 718638,
+        "n_unknown": 10754,
+        "reject_threshold": {
+          "global": 0.095,
+          "per_client_std": 0.2143804664026086
+        }
+      },
+      "centroid": {
+        "closed_set": {
+          "accuracy": 0.9596208383080216,
+          "macro_f1": 0.4098698833118865,
+          "per_class_recall": {
+            "BENIGN": 0.9997174941733173,
+            "BruteForce": 0.05,
+            "Flood": 0.999964469657828,
+            "Mirai": 0.0,
+            "Web": 0.0
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 200,
+            "Flood": 675479,
+            "Mirai": 28325,
+            "Web": 475
+          },
+          "n": 718638
+        },
+        "known_vs_unknown_auroc": 0.36515602706490424,
+        "oscr_auc": 0.3452585792957529,
+        "ccr_at_fpr_0.05": 0.003572034877086934,
+        "ccr_at_fpr_0.10": 0.00701465828414306,
+        "n_known": 718638,
+        "n_unknown": 10754,
+        "reject_threshold": {
+          "global": 0.425,
+          "per_client_std": 0.23221000059213642
+        }
+      }
+    },
+    "deployed_score": "maxlogit",
+    "deployed_regret": {
+      "selected": "maxlogit",
+      "selected_test_auroc": 0.9914061034969935,
+      "oracle": "energy",
+      "oracle_test_auroc": 0.9914511831416751,
+      "worst": "centroid",
+      "worst_test_auroc": 0.36515602706490424,
+      "regret": 4.5079644681589315e-05,
+      "regret_avoided": 0.6262500764320893,
+      "picked_oracle": false
+    },
+    "selector_disagrees_with_default": true
+  },
+  {
+    "seed": 2,
+    "n_known_classes": 5,
+    "unknown": [
+      "Recon",
+      "Spoofing"
+    ],
+    "n_parameters": 11781,
+    "val_macro_f1": 0.4794905524650523,
+    "class_names": [
+      "BENIGN",
+      "BruteForce",
+      "Flood",
+      "Mirai",
+      "Web"
+    ],
+    "selection": {
+      "chosen": "msp",
+      "strategy": "combined",
+      "loco_auroc": {
+        "msp": 0.9414812056733114,
+        "maxlogit": 0.9858833654055481,
+        "energy": 0.9833870579234769,
+        "centroid": 0.5297711875678016
+      },
+      "synthetic_auroc": {
+        "msp": 0.5928573730525822,
+        "maxlogit": 0.4758622938478579,
+        "energy": 0.47510228304974356,
+        "centroid": 0.9559945381858054
+      },
+      "combined_rank_score": {
+        "msp": 0.5,
+        "maxlogit": 0.5,
+        "energy": 0.25,
+        "centroid": 0.25
+      },
+      "strategies_agree": false,
+      "centroid_viability": {
+        "mean_separation": 0.9768560735564942,
+        "viability": 0.4884280367782471,
+        "per_class_separation": {
+          "0": 0.542,
+          "1": 0.338,
+          "2": 1.214,
+          "3": 2.183,
+          "4": 0.607
+        },
+        "verdict": "classes are broader than the gaps between them; a single centroid is the wrong model"
+      },
+      "regret": {
+        "selected": "msp",
+        "selected_test_auroc": 0.8779438348168425,
+        "oracle": "maxlogit",
+        "oracle_test_auroc": 0.9917390559269802,
+        "worst": "centroid",
+        "worst_test_auroc": 0.3836404567454069,
+        "regret": 0.11379522111013773,
+        "regret_avoided": 0.49430337807143554,
+        "picked_oracle": false
+      }
+    },
+    "scores": {
+      "msp": {
+        "closed_set": {
+          "accuracy": 0.9596487810308361,
+          "macro_f1": 0.4877396761938468,
+          "per_class_recall": {
+            "BENIGN": 0.9839677943357582,
+            "BruteForce": 0.03821656050955414,
+            "Flood": 0.9999333888919316,
+            "Mirai": 0.0,
+            "Web": 0.39914163090128757
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 157,
+            "Flood": 675563,
+            "Mirai": 28295,
+            "Web": 466
+          },
+          "n": 718640
+        },
+        "known_vs_unknown_auroc": 0.8779438348168425,
+        "oscr_auc": 0.8424565444857766,
+        "ccr_at_fpr_0.05": 0.0009017032171880218,
+        "ccr_at_fpr_0.10": 0.0009017032171880218,
+        "n_known": 718640,
+        "n_unknown": 12123,
+        "reject_threshold": {
+          "global": 0.015,
+          "per_client_std": 0.24570609348365782
+        }
+      },
+      "maxlogit": {
+        "closed_set": {
+          "accuracy": 0.9596487810308361,
+          "macro_f1": 0.4877396761938468,
+          "per_class_recall": {
+            "BENIGN": 0.9839677943357582,
+            "BruteForce": 0.03821656050955414,
+            "Flood": 0.9999333888919316,
+            "Mirai": 0.0,
+            "Web": 0.39914163090128757
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 157,
+            "Flood": 675563,
+            "Mirai": 28295,
+            "Web": 466
+          },
+          "n": 718640
+        },
+        "known_vs_unknown_auroc": 0.9917390559269802,
+        "oscr_auc": 0.9522255087420805,
+        "ccr_at_fpr_0.05": 0.9404889791829011,
+        "ccr_at_fpr_0.10": 0.9436477234776801,
+        "n_known": 718640,
+        "n_unknown": 12123,
+        "reject_threshold": {
+          "global": 0.48,
+          "per_client_std": 0.24255073567194144
+        }
+      },
+      "energy": {
+        "closed_set": {
+          "accuracy": 0.9596487810308361,
+          "macro_f1": 0.4877396761938468,
+          "per_class_recall": {
+            "BENIGN": 0.9839677943357582,
+            "BruteForce": 0.03821656050955414,
+            "Flood": 0.9999333888919316,
+            "Mirai": 0.0,
+            "Web": 0.39914163090128757
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 157,
+            "Flood": 675563,
+            "Mirai": 28295,
+            "Web": 466
+          },
+          "n": 718640
+        },
+        "known_vs_unknown_auroc": 0.9917095402183465,
+        "oscr_auc": 0.9521612696088699,
+        "ccr_at_fpr_0.05": 0.9404973282867639,
+        "ccr_at_fpr_0.10": 0.9436964265835467,
+        "n_known": 718640,
+        "n_unknown": 12123,
+        "reject_threshold": {
+          "global": 0.47000000000000003,
+          "per_client_std": 0.24206145913796356
+        }
+      },
+      "centroid": {
+        "closed_set": {
+          "accuracy": 0.9596487810308361,
+          "macro_f1": 0.4877396761938468,
+          "per_class_recall": {
+            "BENIGN": 0.9839677943357582,
+            "BruteForce": 0.03821656050955414,
+            "Flood": 0.9999333888919316,
+            "Mirai": 0.0,
+            "Web": 0.39914163090128757
+          },
+          "support": {
+            "BENIGN": 14159,
+            "BruteForce": 157,
+            "Flood": 675563,
+            "Mirai": 28295,
+            "Web": 466
+          },
+          "n": 718640
+        },
+        "known_vs_unknown_auroc": 0.3836404567454069,
+        "oscr_auc": 0.3553514975136709,
+        "ccr_at_fpr_0.05": 2.365579427808082e-05,
+        "ccr_at_fpr_0.10": 2.365579427808082e-05,
+        "n_known": 718640,
+        "n_unknown": 12123,
+        "reject_threshold": {
+          "global": 0.21,
+          "per_client_std": 0.24642126024351063
+        }
+      }
+    },
+    "deployed_score": "maxlogit",
+    "deployed_regret": {
+      "selected": "maxlogit",
+      "selected_test_auroc": 0.9917390559269802,
+      "oracle": "maxlogit",
+      "oracle_test_auroc": 0.9917390559269802,
+      "worst": "centroid",
+      "worst_test_auroc": 0.3836404567454069,
+      "regret": 0.0,
+      "regret_avoided": 0.6080985991815733,
+      "picked_oracle": true
+    },
+    "selector_disagrees_with_default": true
+  }
+]

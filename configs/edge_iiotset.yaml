@@ -1,0 +1,57 @@
+# Edge-IIoTset -- IoT and IIoT protocols (MQTT, CoAP, Modbus), 14 attack
+# classes, published explicitly for centralized AND federated learning.
+# This is the recommended primary dataset for an IoT/IIoT project.
+#
+# Column names vary between the released CSVs; the adapter resolves
+# Attack_label / Attack_type leniently. Run `inspect` first.
+name: edge_iiotset
+seed: 42
+out_dir: results
+
+data:
+  adapter: edge_iiotset
+  path: data/Edge-IIoTset
+  label_column: Attack_label     # binary 0/1
+  family_column: Attack_type     # DDoS_UDP, MITM, Ransomware, SQL_injection, ...
+  client_column: null            # set to a device/node column if your copy has one
+  max_rows: 500000
+
+partition:
+  # Edge-IIoTset has no single canonical device column across releases. Family
+  # skew is the defensible fallback: each edge node observes a subset of attack
+  # types, which is how an IIoT deployment actually looks.
+  scheme: family_skew
+  n_clients: 10
+  families_per_client: 3
+  heldout_clients: 2
+  heldout_families: []
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  feature_selection: false
+  class_weights: true
+
+model:
+  hidden: 64
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 60
+  client_fraction: 1.0
+  local_epochs: 2
+  batch_size: 512
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 10
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  shrinkage_kappa: 500.0
+  dp_sigma: 0.0

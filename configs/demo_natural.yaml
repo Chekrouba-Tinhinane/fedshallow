@@ -1,0 +1,46 @@
+# The natural-partition demo: one client per (synthetic) device, no invented
+# skew. Same shape as the N-BaIoT config, runnable with no data.
+name: demo_natural
+seed: 42
+out_dir: results
+
+data:
+  adapter: synthetic
+  synthetic_rows: 40000
+  synthetic_features: 24
+  synthetic_families: 6
+  synthetic_devices: 8
+  synthetic_attack_rate: 0.30
+
+partition:
+  scheme: natural          # the federation comes from the device column
+  min_client_rows: 300
+  max_natural_clients: null
+  heldout_clients: 2
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  class_weights: true
+
+model:
+  hidden: 32
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 25
+  local_epochs: 2
+  batch_size: 256
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 8
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  shrinkage_kappa: 500.0

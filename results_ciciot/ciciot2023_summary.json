@@ -1,0 +1,127 @@
+{
+  "dataset": "CICIoT2023 (2 of 169 Spark shards, 457,492 flows, verified representative)",
+  "config_hash": "6e855a954184cca4",
+  "federation": {
+    "n_training_clients": 8,
+    "n_unseen_clients": 2,
+    "heterogeneity": {
+      "js_mean": 0.8954426079787898,
+      "js_max": 0.9853886324595091,
+      "hellinger_mean": 0.938119460055133,
+      "attack_rate_min": 0.946984572230014,
+      "attack_rate_max": 0.9871797045905476,
+      "size_ratio": 4.135273492286115
+    }
+  },
+  "model": {
+    "n_parameters": 2689,
+    "bytes_per_client_per_round": 10756,
+    "rounds_run": 22,
+    "best_round": 11,
+    "wall_seconds": 122.36008620262146
+  },
+  "discrimination": {
+    "auc_roc": 0.9956913495725825,
+    "auc_pr": 0.9998318818169197,
+    "auc_roc_prior_corrected": 0.9983338326818469,
+    "n_test": 60818,
+    "prevalence": 0.9786905192541682
+  },
+  "calibration_fit": {
+    "global_temperature": 0.25,
+    "criterion": "ece",
+    "temperature_by_criterion": {
+      "nll": 2.067800004473729,
+      "ece": 0.25,
+      "brier": 2.578540161353076
+    },
+    "criteria_agree": false,
+    "ece_at_unit": 0.014681275792832162,
+    "ece_at_best": 0.014625453574172668,
+    "brier_at_unit": 0.0139735297901151,
+    "brier_at_best": 0.012110083846574696,
+    "nll_at_unit": 0.0806107171566269,
+    "nll_at_best": 0.04979599811071761
+  },
+  "calibration_test": {
+    "uncalibrated": {
+      "ece": 0.01407626391502124,
+      "mce": 0.8746402821746682,
+      "brier": 0.013340020927011717
+    },
+    "temperature_scaled": {
+      "ece": 0.01359566209560033,
+      "mce": 0.8106489372466814,
+      "brier": 0.011920866454216368
+    }
+  },
+  "policies": {
+    "P1_global": {
+      "cost_per_sample": 0.021309480745831826,
+      "f1_weighted": 0.9892054649869466,
+      "f1_unweighted": 0.9868795827256274,
+      "f1_std_across_clients": 0.006542372833828862,
+      "f1_worst_client": 0.972763954269843,
+      "worst_client_cost_per_sample": 0.053027823240589196
+    },
+    "P2_local": {
+      "cost_per_sample": 0.008994047814791673,
+      "f1_weighted": 0.9973899098132242,
+      "f1_unweighted": 0.9962402497148315,
+      "f1_std_across_clients": 0.0061170901326820576,
+      "f1_worst_client": 0.980282375851496,
+      "worst_client_cost_per_sample": 0.03867271425161136
+    },
+    "P3_shrunk": {
+      "cost_per_sample": 0.00881318030846131,
+      "f1_weighted": 0.9973472255054261,
+      "f1_unweighted": 0.9961609095256028,
+      "f1_std_across_clients": 0.006084458099383841,
+      "f1_worst_client": 0.980282375851496,
+      "worst_client_cost_per_sample": 0.03867271425161136
+    },
+    "P4_calibrated_cost": {
+      "cost_per_sample": 0.0599493570982275,
+      "f1_weighted": 0.9934436283246432,
+      "f1_unweighted": 0.9895945004569799,
+      "f1_std_across_clients": 0.022343928565422434,
+      "f1_worst_client": 0.9306089956211022,
+      "worst_client_cost_per_sample": 0.6213893530675579
+    }
+  },
+  "unseen_clients": {
+    "P1_global": {
+      "cost_per_sample": 0.0415065334358186,
+      "f1_unweighted": 0.8659025787960769,
+      "f1_worst_client": 0.7428571428566736
+    },
+    "P2_local": {
+      "cost_per_sample": 0.06302843966179862,
+      "f1_unweighted": 0.8501808268455674,
+      "f1_worst_client": 0.7016706443909115
+    },
+    "P3_shrunk": {
+      "cost_per_sample": 0.0415065334358186,
+      "f1_unweighted": 0.8659025787960769,
+      "f1_worst_client": 0.7428571428566736
+    },
+    "P4_calibrated_cost": {
+      "cost_per_sample": 0.12067640276710223,
+      "f1_unweighted": 0.6671563167930951,
+      "f1_worst_client": 0.33451957295345575
+    }
+  },
+  "privacy_releases": {
+    "total_releases": 33,
+    "by_kind": {
+      "moments": 1,
+      "label_counts": 1,
+      "val_loss": 22,
+      "temperature_nll": 1,
+      "temperature_calibration": 1,
+      "confusion_val": 2,
+      "confusion_test": 3,
+      "calibration_test": 2
+    }
+  }
+}

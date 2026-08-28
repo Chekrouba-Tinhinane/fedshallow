@@ -1,0 +1,67 @@
+data:
+  adapter: ciciot2023
+  client_column: null
+  day_column: null
+  family_column: label
+  label_column: label
+  max_rows: null
+  path: /mnt/user-data/uploads/CIC-IoT-2023/wataiData/csv/CICIoT2023
+  synthetic_attack_rate: 0.35
+  synthetic_devices: 8
+  synthetic_families: 7
+  synthetic_features: 32
+  synthetic_rows: 60000
+eval:
+  calibration_bins: 15
+  cost_fn: 5.0
+  cost_fp: 1.0
+  dp_clip_count: 1.0
+  dp_sigma: 0.0
+  max_fpr: null
+  shrinkage_kappa: 5000.0
+  temperature_criterion: ece
+  temperature_max: 5.0
+  temperature_min: 0.25
+  temperature_steps: 96
+  threshold_grid: 201
+model:
+  activation: relu
+  dropout: 0.0
+  hidden: 64
+  l2: 1.0e-05
+name: ciciot2023
+out_dir: results
+partition:
+  dirichlet_alpha: 0.5
+  families_per_client: 6
+  heldout_clients: 2
+  heldout_families: []
+  max_natural_clients: null
+  min_client_rows: 200
+  n_clients: 10
+  scheme: family_skew
+  test_frac: 0.15
+  train_frac: 0.7
+  val_frac: 0.15
+  volume_zipf: 1.3
+preprocess:
+  class_weights: true
+  feature_selection: false
+  mi_bins: 16
+  mrmr_beta: 1.0
+  n_features: null
+  scaling: federated
+seed: 42
+strict_determinism: false
+train:
+  aggregator: fedavg
+  balanced_batches: false
+  batch_size: 512
+  client_fraction: 1.0
+  eval_every: 1
+  fedprox_mu: 0.01
+  local_epochs: 2
+  lr: 0.001
+  patience: 10
+  rounds: 30
+  server_lr: 0.01

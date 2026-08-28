@@ -1,0 +1,182 @@
+[
+  {
+    "aggregator": "fedavg",
+    "k": 0,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9922098674044154,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedavg",
+    "k": 0,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9923791757603427,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedavg",
+    "k": 0,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9922612870893857,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedavg",
+    "k": 1,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9922098674044154,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedavg",
+    "k": 1,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9923791757603427,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedavg",
+    "k": 1,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9922612870893857,
+    "rounds_run": 17,
+    "best_round": 0
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 0,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9948935117952393,
+    "rounds_run": 25,
+    "best_round": 10
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 0,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9945626141757069,
+    "rounds_run": 25,
+    "best_round": 10
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 0,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9951046364813905,
+    "rounds_run": 25,
+    "best_round": 20
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 1,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9948935117952393,
+    "rounds_run": 25,
+    "best_round": 10
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 1,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9945626141757069,
+    "rounds_run": 25,
+    "best_round": 10
+  },
+  {
+    "aggregator": "fedprox",
+    "k": 1,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9951046364813905,
+    "rounds_run": 25,
+    "best_round": 20
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 0,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9954028383702791,
+    "rounds_run": 23,
+    "best_round": 6
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 0,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.994620382608765,
+    "rounds_run": 23,
+    "best_round": 6
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 0,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9951514997714012,
+    "rounds_run": 23,
+    "best_round": 6
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 1,
+    "seed": 0,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9954028383702791,
+    "rounds_run": 23,
+    "best_round": 6
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 1,
+    "seed": 1,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.994620382608765,
+    "rounds_run": 23,
+    "best_round": 6
+  },
+  {
+    "aggregator": "fedadam",
+    "k": 1,
+    "seed": 2,
+    "holder_recall": NaN,
+    "non_holder_recall": NaN,
+    "auc_roc": 0.9951514997714012,
+    "rounds_run": 23,
+    "best_round": 6
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 0,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 1,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 2,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 3,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 4,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 5,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 25,
+    "best_round": 18,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 6,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 0,
+    "seed": 7,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 25,
+    "best_round": 14,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 0,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 1,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 2,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 3,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 4,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 5,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 25,
+    "best_round": 18,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 6,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 17,
+    "best_round": 0,
+    "setting": "baseline"
+  },
+  {
+    "family": "DNS_Spoofing",
+    "k": 1,
+    "seed": 7,
+    "holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "non_holders": {
+      "auc": NaN,
+      "recall": NaN,
+      "n_clients": 0
+    },
+    "rounds_run": 25,
+    "best_round": 14,
+    "setting": "baseline"
+  }
+]

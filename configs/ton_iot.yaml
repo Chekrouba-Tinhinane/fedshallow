@@ -1,0 +1,50 @@
+# TON_IoT -- heterogeneous IoT/IIoT telemetry (fridge, garage door, GPS
+# tracker, Modbus, motion light, thermostat, weather) plus network and OS logs.
+# Strongest option when you want the IIoT/industrial angle with device identity.
+name: ton_iot
+seed: 42
+out_dir: results
+
+data:
+  adapter: ton_iot
+  path: data/TON_IoT/Processed_Network_dataset
+  label_column: label
+  family_column: type            # backdoor, ddos, dos, injection, mitm, ...
+  client_column: __source__      # one file per IoT device in the telemetry set
+  max_rows: 600000
+
+partition:
+  scheme: natural
+  min_client_rows: 500
+  heldout_clients: 2
+  heldout_families: []
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated
+  feature_selection: false
+  class_weights: true
+
+model:
+  hidden: 64
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 60
+  client_fraction: 1.0
+  local_epochs: 2
+  batch_size: 512
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 10
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0
+  shrinkage_kappa: 500.0
+  dp_sigma: 0.0

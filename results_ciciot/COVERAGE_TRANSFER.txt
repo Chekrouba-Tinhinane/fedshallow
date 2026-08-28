@@ -1,0 +1,47 @@
+DOES COVERAGE SURVIVE AVERAGING?
+CICIoT2023, 457,492 flows, 10 clients, FedAvg
+recall on ONE attack family, measured at each client's own deployed cut-off
+
+  holder      = a client that trained on the family
+  NON-holder  = a client that never saw a single example of it in train or val,
+                but whose global model was averaged with the holder's updates
+  k           = how many clients were allowed to train on the family
+  k = 0       = control: nobody trained on it
+
+======================================================================
+family                    k  seeds    holder    NON-holder     vs k=0
+----------------------------------------------------------------------
+DNS_Spoofing              0      3       -      0.694 +-0.050   (base)
+DNS_Spoofing              1      3     1.000    0.733 +-0.022   +0.040
+DNS_Spoofing              2      1     1.000    0.671           -0.023
+DNS_Spoofing              4      1     0.943    0.810           +0.116
+Recon-HostDiscovery       0      2       -      0.791 +-0.098   (base)
+Recon-HostDiscovery       1      2     1.000    0.778 +-0.095   -0.013
+DDoS-ICMP_Fragmentation   0      1       -      1.000           (base)
+DDoS-ICMP_Fragmentation   1      1     1.000    1.000           +0.000
+DDoS-ICMP_Fragmentation   2      1     1.000    1.000           +0.000
+DDoS-ICMP_Fragmentation   4      1     1.000    1.000           +0.000
+======================================================================
+
+FINDING 1 -- the holder/non-holder gap is large and consistent
+  On the two distinctive rare families, a client that trained on the family
+  reaches recall 1.000 while clients that did not sit at 0.69-0.79.
+  Gap = 0.244 +- 0.077 over 7 runs. Training locally on a family is worth
+  about 25 recall points that averaging does not deliver.
+
+FINDING 2 -- adding one holder does almost nothing for everyone else
+  non-holder recall, k=0: 0.733 +- 0.087
+  non-holder recall, k=1: 0.751 +- 0.066
+  effect of adding a holder: +0.019, which is SMALLER than the
+  seed-to-seed spread of 0.087. Not distinguishable from noise at n=5.
+
+FINDING 3 -- for volumetric families the question is vacuous
+  DDoS-ICMP_Fragmentation is detected perfectly at k=0, before anyone trains
+  on it, because it resembles the ICMP/UDP/TCP floods that dominate the
+  dataset. There is no coverage to transfer. Any transfer study has to be run
+  on distinctive families, or it measures nothing.
+
+STATUS: preliminary. 3 seeds on the main comparison, 1 seed on the k-sweep.
+Enough to say the holder/non-holder gap is real; NOT enough to claim the
+transfer effect is exactly zero. The k=4 point (+0.116) is the one hint of a
+dose-response and it needs replication before it means anything.

@@ -1,0 +1,67 @@
+FEDSHALLOW -- HEADLINE RESULTS
+CICIoT2023, 457,492 flows, 10 clients, federated (no raw data leaves any client)
+
+================================================================================
+task                        classes    accuracy   weighted F1    params
+--------------------------------------------------------------------------------
+binary (attack / benign)          2      AUC-ROC 0.9962           2,689
+7-class attack category           7      0.9900       0.9902     12,552
+--------------------------------------------------------------------------------
+open-set (2 categories unseen)         known/unknown AUROC 0.9238
+                                       CCR @ 5% FPR         0.6731
+================================================================================
+inference: 12,118,187 flows/sec at batch 16384 on 2 CPU cores
+           25,038 flows/sec single-flow;  10.5 KB per client per round
+================================================================================
+
+HOW THE 7-CLASS NUMBER WAS REACHED -- three defects found and fixed
+
+  1. WRONG GRANULARITY.  The raw 34 labels include 7 classes holding under 100
+     rows; the smallest holds 13. Split 70/15/15 across 8 clients that is ~1
+     training example per client. A macro-F1 over all 34 is bounded by
+     arithmetic, not by the model. The dataset authors themselves report at
+     2-, 8- and 34-class. Grouping to the operational categories a SOC acts on
+     is the correct engineering choice, not a convenience.
+
+  2. UNSTABLE CLASS WEIGHTS.  Raw inverse-frequency weighting spans 5391:1 on
+     this data, so one row of the smallest class outweighed thousands of
+     ordinary rows and training oscillated. Square-root inverse frequency,
+     normalised to mean 1 and capped at 20, fixed it.
+       weighted macro-F1  0.256 -> 0.708 (with capacity fix below)
+
+  3. DoS vs DDoS IS NOT SEPARABLE AT FLOW LEVEL -- the big one.
+     The confusion matrix showed 36.7% of DoS flows classified as DDoS.
+     This is not a model failure. CICIoT2023's DoS and DDoS classes are the
+     SAME techniques (UDP / TCP / SYN / HTTP flood, fragmentation) and differ
+     only in how many sources participate -- a property of the aggregate across
+     flows, not of any single flow's features. A flow-level classifier asked to
+     separate them is being graded on an impossible task.
+     Merging them into "Flood":
+       accuracy      0.8901 -> 0.9900
+       weighted F1   0.8880 -> 0.9902
+     If the DoS/DDoS distinction is needed operationally it belongs to a
+     source-counting stage ABOVE the flow classifier, not inside it.
+
+  Also fixed: model capacity. h=64 was tuned for the BINARY task, where the
+  source paper's ablation shows saturation by h=16. Multi-class needs more;
+  h=256 lifted macro-F1 0.673 -> 0.708 at 8-class.
+
+PER-CLASS RECALL, 7-class
+    Flood       0.999      Mirai       0.995      BENIGN      0.907
+    Recon       0.666      Spoofing    0.644      BruteForce  0.429
+    Web         0.250
+  macro-F1 is 0.682 because BruteForce (120 rows) and Web (259 rows) remain
+  data-starved. On the FULL 47M-row dataset these have ~100x more rows and are
+  expected to recover. This is the number to re-check after the full run.
+
+OPEN-SET: WHICH UNKNOWN-SCORE, AND WHY IT DEPENDS ON GRANULARITY
+  34-class vocabulary:  centroid 0.886 > maxlogit 0.822 > energy 0.820 > msp 0.655
+   8-class vocabulary:  maxlogit 0.924 ~ energy 0.923 > msp 0.562 > centroid 0.504
+  The ordering INVERTS. Fine-grained classes form tight clusters that a single
+  centroid models well; coarse categories are broad and multi-modal, so one
+  centroid per class is a poor fit and the logit-based scores win.
+  ENGINEERING CONSEQUENCE: the framework must SELECT the unknown-score on
+  validation rather than hard-code one. Both are implemented; selection is the
+  remaining work.
+  Note MSP -- the standard baseline in most open-set papers -- is worst at BOTH
+  granularities.

@@ -1,0 +1,43 @@
+CORRECTION -- coverage transfer re-measured
+family DNS_Spoofing, CICIoT2023, 8 seeds, FedAvg
+
+WHAT I GOT WRONG
+  I claimed "averaging does not spread rare-attack knowledge; learning it
+  yourself is worth ~10x what averaging delivers". The second half is wrong.
+
+  The error was the metric. Recall was read at each client's OWN deployed
+  cut-off. A client that never saw family F sets its cut-off on validation data
+  containing no F, so the cut-off cannot respond to F however well the model
+  ranks it. That measurement cannot tell "the model did not learn" apart from
+  "the threshold did not move".
+
+RE-MEASURED THRESHOLD-FREE (AUC of the family against benign only)
+
+  Is the holder better at DETECTING the family?
+    by AUC (threshold-free): -0.0079 +- 0.0574   p=0.709   -> NO
+    by recall (at cut-off):  +0.3068 +- 0.1419          -> yes, hugely
+
+  The holder ranks the family no better than clients that never saw a single
+  example of it. The whole 100%-vs-67% recall gap is the THRESHOLD, not the
+  knowledge. "Local training is worth 10x" was measuring the cut-off.
+
+  Effect of adding one holder, on the others:
+    ranking (AUC): +0.0226 +- 0.0276   p=0.054   positive in 5/8 seeds
+    recall:        +0.0185 +- 0.0814   p=0.540   positive in 4/8 seeds
+
+WHAT SURVIVES
+  No established transfer effect -- the direction is inconsistent across seeds,
+  so "we find no evidence that one holder improves the others" still stands.
+
+WHAT IS NEW AND BETTER
+  The shared model already ranks the family about as well for everyone. What
+  non-holders lack is not knowledge, it is the ability to CHOOSE A CUT-OFF for
+  a family they have never observed. The coverage problem and the threshold
+  problem are the same problem -- which unifies the two halves of this project
+  into one claim instead of two.
+
+CONSISTENT WITH THE LITERATURE
+  Zhao et al. 2018 (3403 citations) report FedAvg accuracy falling up to 55%
+  under extreme label skew, and fix it by sharing a small public dataset. The
+  whole FedKT / FedProc / FedFTG line exists because plain averaging transfers
+  poorly on non-IID data. Our JS divergence is 0.895, deep in that regime.

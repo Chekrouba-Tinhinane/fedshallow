@@ -1,0 +1,51 @@
+# Fast end-to-end demo on synthetic flow telemetry.
+# Runs in well under a minute and exercises every phase of the protocol.
+name: unsw_nb15
+seed: 42
+out_dir: results
+
+data:
+  adapter: unsw_nb15
+  path: data/UNSW-NB15
+  label_column: label
+  family_column: attack_cat   # Fuzzers, Exploits, DoS, Reconnaissance, ...
+  max_rows: 600000
+
+partition:
+  scheme: family_skew        # each vantage point sees only some attack families
+  n_clients: 10
+  families_per_client: 2
+  heldout_clients: 2         # never trained on; used for unseen-client evaluation
+  heldout_families: []       # set to ["SynLike"] for leave-one-family-out
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+preprocess:
+  scaling: federated         # {federated, local, none} -- the headline ablation
+  feature_selection: true
+  n_features: 60
+  mrmr_beta: 1.0
+  class_weights: true
+
+model:
+  hidden: 128
+  activation: relu
+  l2: 1.0e-5
+
+train:
+  rounds: 25
+  client_fraction: 1.0
+  local_epochs: 2
+  batch_size: 256
+  lr: 1.0e-3
+  aggregator: fedavg
+  patience: 8
+
+eval:
+  threshold_grid: 201
+  calibration_bins: 15
+  cost_fp: 1.0
+  cost_fn: 5.0              # a missed attack costs five false alarms
+  shrinkage_kappa: 500.0
+  dp_sigma: 0.0

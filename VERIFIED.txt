@@ -1,0 +1,55 @@
+FEDSHALLOW — VERIFICATION STAMP
+Packaged 2026-08-27.  Everything below was re-run immediately before packaging.
+
+  65/65 invariant tests            pass  (7.5 s)
+  11/11 configs                    parse + validate
+  10/10 experiment scripts         run end to end on configs/demo.yaml
+  pyflakes across the whole tree   clean
+  `cli inspect` stdout             clean JSON (safe to pipe)
+  ~7,900 lines of Python
+
+WHAT CHANGED IN THIS VERSION
+  + GPU support.  train.device: auto | cpu | cuda | cuda:N.  The client shard
+    stays resident on the device for its local epochs and batches are sliced by
+    index, which is what makes a GPU worth using on a 12k-parameter model --
+    a per-batch transfer would lose to the CPU.
+  + preflight now MEASURES one optimizer step on the actual hardware and
+    projects the whole 78-run matrix from it, instead of quoting an estimate
+    from another machine.
+  + one batching path for CPU and GPU.  Previously DataLoader; DataLoader's
+    iterator consumes an extra draw from the generator before sampling, so a
+    device path could not have matched it without depending on torch internals.
+    Batch order is now defined here and identical on both devices.
+  + CLI pins torch threads to the cgroup CPU quota.  Containers report the
+    HOST's core count, so torch was oversubscribing on every Kubeflow pod.
+  ! FIXED: experiments/local_floor.py called an undefined _config_path() and
+    would have crashed at step 8 of run_all.sh.  Never caught because the
+    script had not been run since a refactor.
+  ! Every experiment script now honours $FEDSHALLOW_CONFIG, so one run without
+    an explicit --config can no longer silently fall back to the 500k sample
+    config in the middle of a full-dataset sweep.
+
+  Because batch order changed, headline numbers move in the 3rd-4th decimal
+  versus the previous package.  That is a different random shuffle, not a
+  different method; it sits well inside the seed-to-seed spread already
+  reported (binary AUC-ROC 0.9962 +- 0.0009).
+
+Tuned settings baked into the three ciciot configs:
+  family_taxonomy   ciciot7      (DoS merged into DDoS as "Flood")
+  families_per_client 2          (JS 0.694 -- genuinely non-IID)
+  model.hidden      256
+  unknown_score     maxlogit
+  class_weight_power 0.5, cap 20
+  device            auto
+
+Reference numbers, CICIoT2023, 457,492 flows (2 of 169 shards):
+  binary AUC-ROC             0.9962 +- 0.0009   (0.9976 at h=256)
+  7-class accuracy           0.9900   weighted-F1 0.9902
+  open-set AUROC             0.9400   CCR@5%FPR 0.8962
+  closed-set inside open-set 0.9988
+  throughput                 12.1M flows/sec (batch 16384, 2 cores)
+  communication              10.5 KB / client / round
+
+The full-dataset run should reproduce or improve these.  The one number
+expected to move most is macro-F1 at 7-class (0.682 on the sample, held down
+by Web=259 rows and BruteForce=120 rows).
