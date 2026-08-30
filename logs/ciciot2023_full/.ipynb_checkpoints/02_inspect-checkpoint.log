@@ -1,0 +1,193 @@
+  pass 1/2: scanning 169 files for row count and schema...
+    46,686,579 rows | 40 numeric + 0 categorical features | 6 constant columns skipped
+    feature matrix will be 7.5 GB as float32
+  pass 2/2: filling preallocated matrix...
+    parsed 10/169 files, 2,366,956/46,686,579 rows
+    parsed 20/169 files, 4,723,822/46,686,579 rows
+    parsed 30/169 files, 7,332,065/46,686,579 rows
+    parsed 40/169 files, 10,287,724/46,686,579 rows
+    parsed 50/169 files, 12,859,545/46,686,579 rows
+    parsed 60/169 files, 15,637,929/46,686,579 rows
+    parsed 70/169 files, 18,266,470/46,686,579 rows
+    parsed 80/169 files, 21,730,116/46,686,579 rows
+    parsed 90/169 files, 24,071,871/46,686,579 rows
+    parsed 100/169 files, 27,099,440/46,686,579 rows
+    parsed 110/169 files, 29,467,740/46,686,579 rows
+    parsed 120/169 files, 32,085,601/46,686,579 rows
+    parsed 130/169 files, 34,921,131/46,686,579 rows
+    parsed 140/169 files, 37,975,764/46,686,579 rows
+    parsed 150/169 files, 40,982,360/46,686,579 rows
+    parsed 160/169 files, 43,746,132/46,686,579 rows
+  taxonomy ciciot7: 34 families -> 7 categories
+  writing cache to /home/jovyan/data/.fedshallow_cache/ciciot2023_full ...
+{
+  "dataset": {
+    "rows": 46686579,
+    "features": 40,
+    "attack_rate": 0.976477286973629,
+    "families": {
+      "BENIGN": 1098195,
+      "BruteForce": 13064,
+      "Flood": 42075298,
+      "Mirai": 2634124,
+      "Recon": 354565,
+      "Spoofing": 486504,
+      "Web": 24829
+    }
+  },
+  "federation": {
+    "n_clients": 10,
+    "n_training_clients": 8,
+    "n_unseen_clients": 2,
+    "heterogeneity": {
+      "js_mean": 0.6932466828125275,
+      "js_max": 0.9799226178644916,
+      "hellinger_mean": 0.7578499550359131,
+      "attack_rate_min": 0.5352241260474734,
+      "attack_rate_max": 0.9922323838277896,
+      "size_ratio": 59.835850493960024
+    },
+    "clients": [
+      {
+        "id": 0,
+        "train": 774236,
+        "val": 165908,
+        "test": 165907,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.900709861075951,
+        "families_train": [
+          "Mirai",
+          "Recon"
+        ],
+        "group": null
+      },
+      {
+        "id": 1,
+        "train": 167806,
+        "val": 35958,
+        "test": 35959,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.5418876559836955,
+        "families_train": [
+          "Spoofing",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 2,
+        "train": 9896730,
+        "val": 2120728,
+        "test": 2120728,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9922323838277896,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 3,
+        "train": 776641,
+        "val": 166423,
+        "test": 166423,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9010173297572495,
+        "families_train": [
+          "Mirai",
+          "Spoofing"
+        ],
+        "group": null
+      },
+      {
+        "id": 4,
+        "train": 9896730,
+        "val": 2120728,
+        "test": 2120727,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9922323838277896,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 5,
+        "train": 165398,
+        "val": 35443,
+        "test": 35442,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.5352241260474734,
+        "families_train": [
+          "Recon",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 6,
+        "train": 167804,
+        "val": 35958,
+        "test": 35959,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.5418881552287192,
+        "families_train": [
+          "Spoofing",
+          "Web"
+        ],
+        "group": null
+      },
+      {
+        "id": 7,
+        "train": 774233,
+        "val": 165907,
+        "test": 165908,
+        "held_out": false,
+        "holds_families": [],
+        "attack_rate_train": 0.9007107679471167,
+        "families_train": [
+          "Mirai",
+          "Recon"
+        ],
+        "group": null
+      },
+      {
+        "id": 8,
+        "train": 9896729,
+        "val": 2120728,
+        "test": 2120727,
+        "held_out": true,
+        "holds_families": [],
+        "attack_rate_train": 0.9922324840864087,
+        "families_train": [
+          "BruteForce",
+          "Flood"
+        ],
+        "group": null
+      },
+      {
+        "id": 9,
+        "train": 164297,
+        "val": 35207,
+        "test": 35207,
+        "held_out": true,
+        "holds_families": [],
+        "attack_rate_train": 0.5321095333451007,
+        "families_train": [
+          "BruteForce",
+          "Spoofing"
+        ],
+        "group": null
+      }
+    ]
+  }
+}

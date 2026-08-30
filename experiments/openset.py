@@ -43,6 +43,51 @@ from fedshallow.seeding import derive_seed, seed_everything, torch_generator
 SCORES = ["msp", "maxlogit", "energy", "centroid"]
 
 
+@torch.no_grad()
+def _stream_lf(model, X, device, batch):
+    """Yield ``(lo, hi, logits, hidden)`` chunk by chunk, one body pass each.
+
+    The open-set scores need both the output layer and the hidden
+    representation. Computing them from two separate passes would double the
+    cost of the body, which is the expensive part; materializing the hidden
+    representation for a whole split is what made this step exceed a 32 GB pod.
+    This does neither.
+    """
+    model = model.to(device)
+    model.eval()
+    n = len(X)
+    for i in range(0, n, batch):
+        xb = torch.from_numpy(
+            np.ascontiguousarray(X[i:i + batch], np.float32)).to(device)
+        h = model.body(xb)
+        yield (i, min(i + batch, n),
+               model.head(h).cpu().numpy(), h.cpu().numpy())
+
+
+def _capped_sample(codes_sel, cap, seed, floor=2000):
+    """Positions of a class-balanced subsample, at most ``cap`` rows.
+
+    Used only for the unknown-score selector, which is a diagnostic rather than
+    a reported result. Every class keeps up to ``floor`` rows before the
+    remaining budget is shared out, so a rare class is not erased by the cap.
+    """
+    rng = np.random.default_rng(seed)
+    if cap is None or len(codes_sel) <= cap:
+        return np.arange(len(codes_sel))
+    keep = []
+    classes, counts = np.unique(codes_sel, return_counts=True)
+    reserved = int(sum(min(c, floor) for c in counts))
+    budget = max(0, cap - reserved)
+    spare = int(sum(max(0, c - min(c, floor)) for c in counts))
+    for cl, cnt in zip(classes, counts):
+        pos = np.where(codes_sel == cl)[0]
+        rng.shuffle(pos)
+        base = min(int(cnt), floor)
+        extra = int(round(budget * max(0, int(cnt) - base) / spare)) if spare else 0
+        keep.append(pos[: min(int(cnt), base + extra)])
+    return np.sort(np.concatenate(keep))
+
+
 def run(cfg: Config, unknown: list[str], seed: int) -> dict:
     DEV = resolve_device(cfg.train.device)
     cfg = Config.from_dict(cfg.to_dict())
@@ -143,53 +188,88 @@ def run(cfg: Config, unknown: list[str], seed: int) -> dict:
     model.set_weights(gw)
 
     # ---- federated class centroids, from summed activations -----------------
+    # Streamed. The hidden representation is 256 floats per row against 46 for
+    # the input, so materializing it for a whole training shard costs several GB
+    # to produce a sketch of a few thousand numbers. A CentroidSketch is
+    # additive, so accumulating it chunk by chunk is exact.
+    BATCH = cfg.eval.infer_batch_size
     parts = []
     for c in train_ids:
         X, yc = prep(fed.shards[c].train_idx)
         keep = yc >= 0
         if keep.sum() == 0:
             continue
-        _, feats = model.logits_and_features(device=DEV, batch=cfg.eval.infer_batch_size, X=X[keep])
-        parts.append(centroid_sketch(feats, yc[keep], C))
+        Xk, yk = X[keep], yc[keep]
+        acc = None
+        for lo, hi, _lg, ft in _stream_lf(model, Xk, DEV, BATCH):
+            part = centroid_sketch(ft, yk[lo:hi], C)
+            acc = part if acc is None else acc + part
+        if acc is not None:
+            parts.append(acc)
+        del X, yc, Xk, yk
     centroids = aggregate_centroids(parts)
 
     # ---- agree one score range per score, from client bounds ----------------
-    per_client = {}
+    # Only the four SCORE vectors are kept per client -- one float per row each,
+    # instead of the 256-float representation they are computed from. That is a
+    # 64x reduction and it is what previously made this step run out of memory
+    # on a 32 GB node: the old version held every client's activations at once,
+    # then concatenated them, then indexed the concatenation.
+    val_scores = {}                       # client -> {score name: 1-D array}
     for c in train_ids:
         Xv, ycv = prep(fed.shards[c].val_idx)
         if len(Xv) == 0:
             continue
-        lg, ft = model.logits_and_features(device=DEV, batch=cfg.eval.infer_batch_size, X=Xv)
-        per_client[c] = (lg, ft)
+        chunks = {n: [] for n in SCORES}
+        for lo, hi, lg, ft in _stream_lf(model, Xv, DEV, BATCH):
+            for n in SCORES:
+                chunks[n].append(unknown_score(n, lg, ft, centroids))
+        val_scores[c] = {n: np.concatenate(v) for n, v in chunks.items()}
+        del Xv, chunks
     ranges = {}
     for name in SCORES:
-        rs = [score_range_sketch(unknown_score(name, lg, ft, centroids))
-              for lg, ft in per_client.values()]
+        rs = [score_range_sketch(v[name]) for v in val_scores.values()]
         ranges[name] = aggregate_score_range(rs) if rs else (0.0, 1.0)
+
+    del val_scores
 
     # ---- choose the unknown-score from VALIDATION only ----------------------
     # The validation split contains no unknowns by construction, so novelty is
     # manufactured: one known class erased from the output at a time, plus
     # synthetic off-manifold points. Real unknowns are never consulted here.
-    val_lg = np.concatenate([lg for lg, _ in per_client.values()])
-    val_ft = np.concatenate([ft for _, ft in per_client.values()])
-    val_lb, val_X = [], []
-    for c in train_ids:
-        Xv, ycv = prep(fed.shards[c].val_idx)
-        if len(Xv) == 0:
-            continue
-        val_lb.append(ycv); val_X.append(Xv)
-    val_lb = np.concatenate(val_lb); val_X = np.concatenate(val_X)
-    keep_v = val_lb >= 0
-    sel = select_unknown_score(val_lg[keep_v], val_ft[keep_v], val_lb[keep_v],
-                               centroids, C, model=model,
-                               X_val_scaled=val_X[keep_v], seed=seed)
+    #
+    # This is the one place that genuinely needs the hidden representation held
+    # in memory, because the selector indexes it repeatedly. It is therefore run
+    # on a class-balanced subsample capped at eval.select_max_rows. That is a
+    # defensible cap rather than a shortcut: the selector is a diagnostic, it
+    # produces a ranking of four scores rather than a reported metric, and a
+    # ranking does not need millions of rows. Set the cap to null to use every
+    # validation row, memory permitting.
+    val_pool = ([fed.shards[c].val_idx for c in train_ids] or [np.array([], int)])
+    val_pool = np.concatenate(val_pool)
+    val_pool = val_pool[codes[val_pool] >= 0]
+    if len(val_pool):
+        take = _capped_sample(codes[val_pool], cfg.eval.select_max_rows, seed)
+        sel_idx = val_pool[take]
+        Xs = scaler.transform(ds.X[sel_idx])
+        lbs = codes[sel_idx]
+        lg_s, ft_s = model.logits_and_features(
+            device=DEV, batch=BATCH, X=Xs)
+        sel = select_unknown_score(lg_s, ft_s, lbs, centroids, C, model=model,
+                                   X_val_scaled=Xs, seed=seed)
+        n_sel = int(len(sel_idx))
+        del Xs, lg_s, ft_s
+    else:
+        sel = select_unknown_score(np.zeros((0, C)), np.zeros((0, cfg.model.hidden)),
+                                   np.zeros(0, np.int64), centroids, C, seed=seed)
+        n_sel = 0
 
     # ---- test: every client, every score ------------------------------------
     grid = sk.make_grid(cfg.eval.threshold_grid)
     out = {"seed": seed, "n_known_classes": C, "unknown": list(unknown),
            "n_parameters": model.n_parameters, "val_macro_f1": best_f1,
-           "class_names": known, "selection": sel.to_dict(), "scores": {}}
+           "class_names": known, "selection": sel.to_dict(),
+           "selector_rows": n_sel, "scores": {}}
 
     mc_parts, ku_parts, oscr_parts = [], {n: [] for n in SCORES}, {n: [] for n in SCORES}
     for c in train_ids:
@@ -197,15 +277,29 @@ def run(cfg: Config, unknown: list[str], seed: int) -> dict:
         if len(idx) == 0:
             continue
         Xt, yct = prep(idx)
-        lg, ft = model.logits_and_features(device=DEV, batch=cfg.eval.infer_batch_size, X=Xt)
-        pred = lg.argmax(axis=1)
-        is_unknown = yct < 0
-        mc_parts.append(om.multiclass_sketch(yct[~is_unknown], pred[~is_unknown], known))
-        correct = (pred == yct)
+        # One sketch per client, accumulated over chunks. Every sketch used here
+        # is additive, so this is exact -- the client's totals are the same
+        # whether the split was scored in one block or in fifty.
+        mc_c, ku_c, oscr_c = None, {n: None for n in SCORES}, {n: None for n in SCORES}
+        for lo, hi, lg, ft in _stream_lf(model, Xt, DEV, BATCH):
+            yb = yct[lo:hi]
+            pred = lg.argmax(axis=1)
+            is_unknown = yb < 0
+            m = om.multiclass_sketch(yb[~is_unknown], pred[~is_unknown], known)
+            mc_c = m if mc_c is None else mc_c + m
+            correct = (pred == yb)
+            for name in SCORES:
+                sc = normalize_scores(unknown_score(name, lg, ft, centroids),
+                                      *ranges[name])
+                k = om.known_unknown_sketch(is_unknown, sc, grid)
+                o = om.oscr_sketch(is_unknown, correct, sc, grid)
+                ku_c[name] = k if ku_c[name] is None else ku_c[name] + k
+                oscr_c[name] = o if oscr_c[name] is None else oscr_c[name] + o
+        mc_parts.append(mc_c)
         for name in SCORES:
-            s = normalize_scores(unknown_score(name, lg, ft, centroids), *ranges[name])
-            ku_parts[name].append(om.known_unknown_sketch(is_unknown, s, grid))
-            oscr_parts[name].append(om.oscr_sketch(is_unknown, correct, s, grid))
+            ku_parts[name].append(ku_c[name])
+            oscr_parts[name].append(oscr_c[name])
+        del Xt, yct
 
     mc = mc_parts[0]
     for p in mc_parts[1:]:

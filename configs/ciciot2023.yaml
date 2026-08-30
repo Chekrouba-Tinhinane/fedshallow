@@ -88,5 +88,11 @@ eval:
   cost_fp: 1.0
   cost_fn: 5.0
   temperature_criterion: ece
+  # Le sélecteur de score d'inconnu est le seul composant qui doit garder la
+  # représentation cachée en mémoire (1 Ko par ligne à h=256). C'est un
+  # diagnostic, pas un résultat rapporté : il produit un CLASSEMENT de quatre
+  # scores. Un classement n'a pas besoin de millions de lignes.
+  # Mettre null pour utiliser toutes les lignes de validation.
+  select_max_rows: 200000
   shrinkage_kappa: 50000.0      # clients hold ~700k val rows at full scale
   dp_sigma: 0.0

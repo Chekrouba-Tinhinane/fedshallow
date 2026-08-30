@@ -8,6 +8,8 @@ that gets blamed on heterogeneity.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import torch
 import pytest
@@ -868,3 +870,127 @@ def test_predict_logits_matches_across_batch_sizes():
     m = ShallowNet(X.shape[1], 16, "relu", 0.0)
     np.testing.assert_allclose(m.predict_logits(X, batch_size=64),
                                m.predict_logits(X, batch_size=100000), rtol=1e-6)
+
+
+# --------------------------------------------------------------------------- #
+# 13. streaming evaluation == whole-array evaluation
+# --------------------------------------------------------------------------- #
+#
+# The open-set path scores splits chunk by chunk instead of materializing the
+# hidden representation for a whole split, which at 256 units costs 1 KB per row
+# and is what previously exhausted a 32 GB node. Every sketch it accumulates is
+# additive, so streaming must be EXACT, not approximate. These tests pin that.
+
+
+def _os_fixture(n=3000, d=11, c=5, h=32, seed=3):
+    from fedshallow.openset import OpenSetShallowNet
+    rng = np.random.default_rng(seed)
+    torch.manual_seed(seed)
+    X = rng.normal(size=(n, d)).astype(np.float32)
+    y = rng.integers(-1, c, n)
+    return X, y, OpenSetShallowNet(d, c, h, "relu"), c
+
+
+def test_streamed_centroids_match_whole_array():
+    from fedshallow.device import resolve_device, stream_forward
+    from fedshallow.openset import centroid_sketch
+
+    X, y, model, C = _os_fixture()
+    keep = y >= 0
+    Xk, yk = X[keep], y[keep]
+
+    _, whole = model.logits_and_features(Xk, batch=10 ** 9)
+    ref = centroid_sketch(whole, yk, C)
+
+    acc = None
+    for lo, hi, ft in stream_forward(model, Xk, [lambda m, xb: m.body(xb)],
+                                     device=resolve_device("cpu"), batch_size=257):
+        part = centroid_sketch(ft, yk[lo:hi], C)
+        acc = part if acc is None else acc + part
+
+    np.testing.assert_array_equal(ref.counts, acc.counts)
+    np.testing.assert_allclose(ref.sums, acc.sums, rtol=0, atol=1e-3)
+
+
+def test_streamed_openset_sketches_match_whole_array():
+    """Known/unknown counts, OSCR counts and the confusion matrix must be
+    identical whether the split was scored in one block or in many."""
+    from fedshallow.device import resolve_device
+    from fedshallow.evaluate import openset_metrics as om
+    from fedshallow.openset import (aggregate_centroids, centroid_sketch,
+                                    normalize_scores, unknown_score)
+
+    X, y, model, C = _os_fixture()
+    names = [str(i) for i in range(C)]
+    grid = sk.make_grid(51)
+    keep = y >= 0
+    _, ftk = model.logits_and_features(X[keep], batch=10 ** 9)
+    cent = aggregate_centroids([centroid_sketch(ftk, y[keep], C)], min_count=1)
+
+    lg, ft = model.logits_and_features(X, batch=10 ** 9)
+    for name in ("msp", "maxlogit", "energy", "centroid"):
+        s = normalize_scores(unknown_score(name, lg, ft, cent), 0.0, 1.0)
+        pred, unk = lg.argmax(axis=1), y < 0
+        ku_ref = om.known_unknown_sketch(unk, s, grid)
+        os_ref = om.oscr_sketch(unk, pred == y, s, grid)
+        mc_ref = om.multiclass_sketch(y[~unk], pred[~unk], names)
+
+        ku = osc = mc = None
+        dev = resolve_device("cpu")
+        for lo in range(0, len(X), 311):                     # deliberately ragged
+            hi = min(lo + 311, len(X))
+            lgb, ftb = model.logits_and_features(X[lo:hi], batch=10 ** 9)
+            yb, pb = y[lo:hi], lgb.argmax(axis=1)
+            ub = yb < 0
+            sb = normalize_scores(unknown_score(name, lgb, ftb, cent), 0.0, 1.0)
+            k = om.known_unknown_sketch(ub, sb, grid)
+            o = om.oscr_sketch(ub, pb == yb, sb, grid)
+            m = om.multiclass_sketch(yb[~ub], pb[~ub], names)
+            ku = k if ku is None else ku + k
+            osc = o if osc is None else osc + o
+            mc = m if mc is None else mc + m
+
+        np.testing.assert_array_equal(ku_ref.tp, ku.tp)
+        np.testing.assert_array_equal(ku_ref.fp, ku.fp)
+        np.testing.assert_array_equal(os_ref.correct_known, osc.correct_known)
+        np.testing.assert_array_equal(os_ref.accepted_unknown, osc.accepted_unknown)
+        np.testing.assert_array_equal(mc_ref.matrix, mc.matrix)
+        assert dev.type == "cpu"
+
+
+def test_chunked_scaler_transform_matches_unchunked():
+    """The block size of standardization is a memory knob, never a result knob."""
+    from fedshallow.fed.stats import Scaler
+    rng = np.random.default_rng(9)
+    X = rng.normal(3.0, 7.0, size=(5000, 13)).astype(np.float32)
+    sc = Scaler(X.mean(axis=0).astype(np.float64), X.std(axis=0).astype(np.float64))
+    np.testing.assert_array_equal(sc.transform(X, chunk=10 ** 9),
+                                  sc.transform(X, chunk=97))
+
+
+def test_selector_sample_cap_keeps_every_class():
+    """The selector's cap must not silently delete a rare class."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "osexp", str(Path(__file__).resolve().parents[1] / "experiments" / "openset.py"))
+    osexp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(osexp)
+
+    codes = np.concatenate([np.zeros(50_000, int), np.ones(40, int),
+                            np.full(300, 2)])
+    take = osexp._capped_sample(codes, cap=5_000, seed=0, floor=100)
+    kept = codes[take]
+    assert len(take) <= 5_500
+    for cls in (0, 1, 2):
+        assert (kept == cls).sum() > 0, f"class {cls} was erased by the cap"
+    assert (kept == 1).sum() == 40          # a tiny class is kept whole
+    # and with no cap the sample is everything
+    assert len(osexp._capped_sample(codes, cap=None, seed=0)) == len(codes)
+
+
+def test_config_rejects_bad_select_max_rows():
+    from fedshallow.config import Config
+    cfg = Config()
+    cfg.eval.select_max_rows = 0
+    with pytest.raises(ValueError, match="select_max_rows"):
+        cfg.validate()

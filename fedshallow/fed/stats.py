@@ -53,8 +53,29 @@ class Scaler:
     mean: np.ndarray
     std: np.ndarray
 
-    def transform(self, X: np.ndarray) -> np.ndarray:
-        return ((np.asarray(X, np.float64) - self.mean) / self.std).astype(np.float32)
+    def transform(self, X: np.ndarray, chunk: int = 1_000_000) -> np.ndarray:
+        """Standardize, in blocks, so the float64 intermediate stays bounded.
+
+        The arithmetic is done in float64 because on near-constant features the
+        float32 subtraction loses too many digits. Done in one shot on a large
+        split that intermediate is 8 bytes per value -- 2.6 GB for a 7M-row
+        validation split -- purely to produce a float32 result a quarter of the
+        size. Blocking caps it at ``chunk`` rows and changes nothing else:
+        every row is standardized by the same global mean and standard
+        deviation, so the output is identical value for value.
+        """
+        X = np.asarray(X)
+        n = X.shape[0]
+        if n == 0:
+            return np.zeros((0, len(self.mean)), np.float32)
+        if n <= chunk:
+            return ((X.astype(np.float64) - self.mean) / self.std).astype(np.float32)
+        out = np.empty((n, X.shape[1]), np.float32)
+        for i in range(0, n, chunk):
+            block = X[i:i + chunk]
+            out[i:i + chunk] = ((block.astype(np.float64) - self.mean)
+                                / self.std).astype(np.float32)
+        return out
 
     def to_dict(self) -> dict:
         return {"mean": self.mean.tolist(), "std": self.std.tolist()}

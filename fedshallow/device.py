@@ -41,7 +41,8 @@ import numpy as np
 import torch
 
 __all__ = ["resolve_device", "describe_device", "run_local_epochs",
-           "batched_forward", "suggest_threads"]
+           "batched_forward", "stream_forward", "suggest_threads",
+           "benchmark_step"]
 
 
 # --------------------------------------------------------------------------- #
@@ -245,6 +246,36 @@ def benchmark_step(n_features: int, hidden: int, n_out: int, batch_size: int,
             torch.cuda.synchronize()
         best = min(best, (_t.perf_counter() - t0) / steps * 1000.0)
     return best
+
+
+@torch.no_grad()
+def stream_forward(model: torch.nn.Module, X: np.ndarray, fns, *,
+                   device: torch.device, batch_size: int = 65536):
+    """Like ``batched_forward``, but yields each chunk instead of concatenating.
+
+    This exists because the concatenated form is what makes open-set evaluation
+    run out of memory. The hidden representation is 256 floats per row against
+    46 for the input, so materializing it for a whole split costs more than the
+    split itself: 7.2 GB for a 7M-row validation set, before the caller has
+    made a single copy.
+
+    Every consumer of those activations in this framework -- class centroids,
+    confusion counts, OSCR counts -- is an additive sketch. A sketch built by
+    accumulating over chunks is therefore *identical* to one built from the
+    whole array, and the peak drops to one chunk.
+
+    Yields ``(start, stop, *arrays)`` so a caller that also needs to index a
+    parallel label array knows which rows it is holding.
+    """
+    model = model.to(device)
+    model.eval()
+    n = len(X)
+    for i in range(0, n, batch_size):
+        xb = torch.from_numpy(
+            np.ascontiguousarray(X[i:i + batch_size], np.float32)
+        ).to(device, non_blocking=True)
+        yield (i, min(i + batch_size, n),
+               *[fn(model, xb).detach().cpu().numpy() for fn in fns])
 
 
 @torch.no_grad()

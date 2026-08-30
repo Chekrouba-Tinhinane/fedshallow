@@ -247,6 +247,19 @@ class EvalConfig:
     #: Gaussian noise added to every aggregated statistic; 0 disables DP
     dp_sigma: float = 0.0
     dp_clip_count: float = 1.0
+    #: Cap on the validation rows handed to the unknown-score SELECTOR.
+    #:
+    #: The selector is the one component that must hold the hidden
+    #: representation in memory, because it indexes it repeatedly; at 256 units
+    #: that is 1 KB per row, so a full 7M-row validation split needs ~7 GB
+    #: before any copy is made. Everything else in the open-set path is
+    #: streamed and needs no cap.
+    #:
+    #: Capping is defensible here specifically because the selector is a
+    #: diagnostic: its output is a RANKING of four scores, not a reported
+    #: metric, and a ranking does not need millions of rows. Set to null to use
+    #: every validation row.
+    select_max_rows: int | None = 200_000
     #: rows per forward pass during evaluation. Scoring is a real cost at full
     #: scale -- ~7M validation rows every other round -- so this is deliberately
     #: much larger than the training batch, where it only affects throughput and
@@ -318,5 +331,7 @@ class Config:
                 f"use 'auto', 'cpu', 'cuda' or 'cuda:N'")
         if self.eval.infer_batch_size < 1:
             raise ValueError("eval.infer_batch_size must be >= 1")
+        if self.eval.select_max_rows is not None and self.eval.select_max_rows < 1:
+            raise ValueError("eval.select_max_rows must be >= 1 or null")
         if self.preprocess.feature_selection and not self.preprocess.n_features:
             raise ValueError("feature_selection requires n_features")

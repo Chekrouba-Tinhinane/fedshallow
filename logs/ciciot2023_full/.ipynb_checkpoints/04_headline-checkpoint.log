@@ -1,0 +1,22 @@
+  7-class/iid            acc=0.9911 macroF1=0.6971 weightedF1=0.9912 (7 classes, 12,295 params)
+  7-class/family_skew    acc=0.9510 macroF1=0.3220 weightedF1=0.9319 (7 classes, 12,295 params)
+  8-class/iid            acc=0.9903 macroF1=0.7514 weightedF1=0.9903 (8 classes, 12,552 params)
+  8-class/family_skew    acc=0.7898 macroF1=0.2859 weightedF1=0.7004 (8 classes, 12,552 params)
+  34-class/iid           acc=0.9845 macroF1=0.7249 weightedF1=0.9846 (34 classes, 19,234 params)
+  34-class/family_skew   acc=0.7623 macroF1=0.2301 weightedF1=0.7372 (34 classes, 19,234 params)
+
+========================================================================================
+HEADLINE -- federated multi-class IoT attack classification, CICIoT2023
+========================================================================================
+task                      classes     accuracy   weighted F1    macro F1    params
+----------------------------------------------------------------------------------------
+7-class/iid                     7   0.9911±0.000        0.9912      0.6971    12,295
+7-class/family_skew             7   0.9510±0.009        0.9319      0.3220    12,295
+8-class/iid                     8   0.9903±0.000        0.9903      0.7514    12,552
+8-class/family_skew             8   0.7898±0.044        0.7004      0.2859    12,552
+34-class/iid                   34   0.9845±0.000        0.9846      0.7249    19,234
+34-class/family_skew           34   0.7623±0.087        0.7372      0.2301    19,234
+========================================================================================
+iid = upper bound; family_skew = realistic federated case.
+macro F1 at 34-class is bounded by arithmetic: 7 of the 34 families
+hold under 100 rows, i.e. ~1-8 training examples per client.
